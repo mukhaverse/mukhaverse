@@ -1,7 +1,7 @@
 // Projects — "My Deck of Work"
 // The projects scroll as a plain list. Beside them (above them, as a
 // strip, on phones) a sticky panel holds Hairline's Riffle, a tray of
-// eight index cards (Lucas Marques, MIT, github.com/lucasmarkes/hairline).
+// nine index cards (Lucas Marques, MIT, github.com/lucasmarkes/hairline).
 // As each project crosses the middle of the screen the Riffle pulls that
 // project's card, the rest ripple away from it, and the number over the
 // tray turns to the project's.
@@ -9,7 +9,8 @@
 // drives it through those keys. Here it is a picture: it takes no
 // pointer, and it stays out of the tab order and the screen reader.
 // A project with several shots opens them in the page (project-spread.js).
-const HAIRLINE = "https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@0.5.1/+esm";
+// (our own copy: the published tray holds eight cards, one short)
+const RIFFLE = "./vendor/riffle.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     const section = document.getElementById("projects");
@@ -72,21 +73,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ─── The Riffle ──────────────────────────────────────────
     let figure = null;
-    let caption = "rest";   // what the Riffle says is pulled: "01" … "08", or "rest"
+    let caption = "rest";   // what the Riffle says is pulled: "01" … "09", or "rest"
     const press = (key) => host.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
 
     // from rest the first arrow pulls card 01; Left walks towards 01, Right
-    // towards 08. Escape puts the card back.
+    // towards 09. Escape puts the card back.
     const pull = (i) => {
         if (!figure || reduceMotion) return;
         if (i < 0) { if (caption !== "rest") press("Escape"); return; }
-        for (let n = 0; n < 9 && caption !== pad(i); n++) {
+        for (let n = 0; n < 10 && caption !== pad(i); n++) {
             const now = /^\d+$/.test(caption) ? Number(caption) : 0;
             press(now === 0 || now > i + 1 ? "ArrowLeft" : "ArrowRight");
         }
     };
 
-    import(HAIRLINE).then(({ riffle }) => {
+    import(RIFFLE).then(({ riffle }) => {
         figure = riffle(host, { theme: "light", intensity: 0.7, onRead: (t) => { caption = t; } });
         pull(active);
     }).catch(() => { host.hidden = true; });
