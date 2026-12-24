@@ -1,0 +1,266 @@
+/* the guestbook, "Stamp the page." (js/guestbook.js): the stamp and its characters on the left, the notes on the
+   right, the newest one big. Under 1100px the notes go below, in two columns, and on phones in one */
+
+/* registered so they can be animated: how far a character has sunk into their suit, and how big the suit is */
+@property --gb-y { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --gb-s { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+.gb {
+    --suit-red: #B4141C;       /* deeper than the site's, in here only. RED in js/guestbook-kit.js */
+    --gb-line: #d9cfc2;
+    --tone: var(--dark);       /* the colour of the character on the stamp */
+    margin-top: -6rem;         /* .contact-section's bottom margin, which only counts once something follows it */
+    padding: 8.5rem clamp(16px, 7vw, 112px) 9rem;
+    background: var(--cream);
+    font-family: "SN Pro", "Readex Pro", system-ui, sans-serif;
+}
+/* css/cards.css sizes every p and span on the site; not in here */
+.gb :where(p, span) { font-size: inherit; font-weight: inherit; text-transform: none; }
+.gb[hidden], .gb [hidden] { display: none; }
+.gb.is-loading { min-height: 100svh; }
+
+.gb-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.72fr);
+    column-gap: clamp(32px, 4.4vw, 72px);
+    max-width: 1340px;
+    margin: 0 auto;
+}
+.gb-side { position: relative; top: 0; z-index: 4; align-self: start; }   /* over the notes: the stamp flies there */
+.gb-notes { position: relative; z-index: 1; min-width: 0; }
+
+/* the stamp stays in reach while the notes go by, on screens tall enough for all of it */
+@media (min-width: 1100px) and (min-height: 880px) {
+    .gb-side { position: sticky; top: 104px; }
+}
+
+.gb-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 6.6vw, 6rem);
+    line-height: 1;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+.gb button { font: inherit; color: var(--dark); background: none; border: 0; padding: 0; cursor: pointer; }
+.gb :focus-visible { outline: 2px solid var(--dark); outline-offset: 4px; border-radius: 2px; }
+
+/* the plain button the site already has (.detail-btn in css/record.css) */
+.gb .gb-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.2rem;
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1.5px solid var(--dark);
+    border-radius: 999px;
+    transition: background-color .2s, color .2s;
+}
+.gb .gb-btn:active { transform: scale(.98); }
+.gb .gb-btn:focus-visible { outline-offset: 3px; border-radius: 999px; }
+@media (hover: hover) {
+    .gb .gb-btn:hover { color: var(--cream); background: var(--dark); }
+}
+
+
+/* ─── A character in their suit ───────────────────────────── */
+.gb-print { position: relative; display: block; aspect-ratio: 100 / 114; transition: --gb-y .55s cubic-bezier(.2, .9, .2, 1); }
+.gb-print svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform: scale(var(--gb-s));
+    transform-origin: 50% 56%;
+}
+.gb-print .gb-ink { clip-path: inset(0 -20%); }
+.gb-rise { transform: translateY(calc(var(--gb-y) * 1px)); }
+.gb-col .gb-person:hover .gb-print { --gb-y: -5; }
+/* the one crossing the page when a new note takes the big spot */
+.gb-traveller { position: absolute; left: 0; top: 0; z-index: 3; transform-origin: 0 0; pointer-events: none; }
+.gb-traveller, .is-moving .gb-print { transition: none; }
+
+
+/* ─── The stamp and who it prints ─────────────────────────── */
+.gb-entry { position: relative; max-width: 420px; margin-top: 1.1rem; }
+.gb-stage { position: relative; height: 250px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.gb-stage:active { cursor: grabbing; }
+.gb-gl { position: absolute; z-index: 5; pointer-events: none; }
+
+/* without 3D: the face, and the edge of the block behind it */
+.gb-flat { position: absolute; left: 43%; top: 55%; width: 190px; transform: translate(-50%, -56%); }
+.gb-flat-edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translate(7px, 7px); }
+
+.gb-suits { display: flex; gap: 14px; margin-top: 4px; }
+.gb .gb-suits button { width: 44px; height: 44px; padding: 9px; border-bottom: 2px solid transparent; opacity: .38; transition: border-color .2s; }
+.gb .gb-suits button:hover { opacity: 1; }
+.gb .gb-suits [aria-pressed=true] { opacity: 1; border-color: var(--tone); }
+.gb-pip { display: block; width: 100%; height: 100%; }
+
+.gb-heads { display: grid; grid-template-columns: repeat(6, 1fr); margin: 8px -3px 0; }
+.gb .gb-heads button { padding: 2px 2px 0; overflow: hidden; border-bottom: 1px solid var(--gb-line); }
+.gb .gb-heads [aria-pressed=true] { border-bottom: 2px solid var(--tone); }
+.gb-head { position: relative; display: block; aspect-ratio: 84 / 76; overflow: hidden; transform: translateY(4px); transition: transform .3s; }
+.gb-heads button:hover .gb-head { transform: none; }
+.gb-head svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.gb .gb-press { margin-top: 20px; }
+.gb-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+
+/* ─── The notes ───────────────────────────────────────────── */
+.gb-page { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
+.gb-note { color: var(--dark); overflow-wrap: anywhere; text-wrap: pretty; }
+.gb-note.is-measured { width: calc(100% - 2px); overflow-wrap: normal; }
+.gb cite {
+    display: block;
+    font-family: var(--font-display), "Readex Pro";
+    font-style: normal;
+    font-size: 1.56rem;
+    line-height: 1.1;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+.gb .is-rtl cite { text-align: right; }              /* a name keeps to its note's side, whatever it's written in */
+.gb [dir=rtl] cite { font-weight: 600; font-size: 1.3rem; }
+.gb-state { margin-top: 12px; max-width: 24em; font-size: .95rem; line-height: 1.45; color: var(--ink-soft); }
+.gb-state:empty { display: none; }
+
+/* the big one */
+.gb-lead {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    display: flex;
+    gap: 26px;
+    align-items: flex-end;
+    min-height: 360px;
+    padding: 0 32px 60px;
+    border-left: 1px solid var(--gb-line);
+}
+.gb-lead:focus { outline: none; }                    /* only focused by the script, to carry on reading from */
+.gb-lead .gb-print { flex: none; width: min(295px, 100% - 150px); }   /* smaller only from 1100 to 1280px, where the words would run out of room */
+.gb-lead .gb-words { flex: 1; min-width: 0; }
+.gb-lead .gb-note { font-weight: 300; font-size: clamp(1.6rem, 2.35vw, 2.15rem); line-height: 1.16; letter-spacing: -.015em; }
+.gb-lead.is-xl .gb-note { font-weight: 200; font-size: clamp(3.4rem, 6.6vw, 6rem); line-height: .95; letter-spacing: -.03em; margin-left: -.05em; }
+.gb-lead.is-l .gb-note { font-size: clamp(1.9rem, 2.9vw, 2.65rem); line-height: 1.1; }
+.gb-lead.is-s .gb-note { font-weight: 400; font-size: clamp(1.2rem, 1.55vw, 1.4rem); line-height: 1.32; letter-spacing: 0; }
+.gb-lead cite { margin-top: 16px; }
+
+/* the rest */
+.gb-col { padding: 0 32px; border-left: 1px solid transparent; list-style: none; }
+.gb-col:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+.gb-col:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+.gb-col:nth-of-type(3) { grid-column: 3; grid-row: 1 / 3; padding-right: 0; }
+.has-more-than-one .gb-col { border-color: var(--gb-line); }
+.gb-col .gb-person + .gb-person { margin-top: 46px; }
+.gb-col .gb-person:focus { outline: none; }
+.gb-col .gb-print { width: 186.44px; max-width: 100%; }
+.gb-col [dir=rtl] .gb-print { margin-left: auto; }
+.gb-col .gb-words { display: flex; flex-direction: column; margin-top: 14px; }
+.gb-col cite { order: -1; }
+.gb-col .gb-note { margin-top: 6px; font-size: 1.03rem; line-height: 1.58; color: var(--mid); }
+
+.gb-none {
+    grid-column: 1 / 4;
+    max-width: 11em;
+    padding-left: 33px;
+    font-weight: 300;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    color: var(--dark);
+}
+.gb-none.is-late { animation: gb-late .4s 1s both; }
+@keyframes gb-late { from { opacity: 0; } }
+
+.gb-older { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: baseline; margin-top: 3.5rem; padding-left: 33px; font-size: .95rem; color: var(--ink-soft); }
+.gb :is(.gb-more, .gb-less, .gb-again) { font-weight: 500; border-bottom: 1px solid currentColor; padding: .3rem 0 .15rem; }
+.gb .gb-again { margin-top: 1rem; font-size: .95rem; line-height: 1.6; letter-spacing: 0; }
+
+
+/* ─── Writing in the big spot, in the finished note's own type ── */
+.gb-form { flex: 1; min-width: 0; }
+/* the note's text again, unseen, holds the field open to its full height */
+.gb-field { display: grid; overflow: hidden; margin: 0 0 -.2em -.02em; }
+.gb-field::after, .gb-field textarea { padding-bottom: .2em; }   /* room for the tails of g and y */
+.gb-field::after { content: attr(data-v); grid-area: 1 / 1; visibility: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gb-field.is-measured { width: calc(100% - 2px); }
+.gb-field.is-measured::after { overflow-wrap: normal; }
+.gb-field textarea {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    resize: none;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    caret-color: var(--suit-red);
+}
+.gb-name {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 0 0 4px;
+    font-family: var(--font-display), "Readex Pro";
+    font-size: 1.56rem;
+    line-height: 1.2;
+    color: var(--dark);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--gb-line);
+    border-radius: 0;
+    caret-color: var(--suit-red);
+    transition: border-color .2s;
+}
+.gb-name:focus { border-color: var(--tone); }
+.gb :is(.gb-field textarea, .gb-name):focus { outline: none; }   /* the cursor shows where you are */
+.gb-form ::placeholder { color: #8d8279; opacity: 1; }
+.gb-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gb-acts { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 20px; font-size: .97rem; }
+.gb .gb-quiet { position: relative; color: var(--ink-soft); white-space: nowrap; }
+.gb-quiet::after { content: ""; position: absolute; inset: -10px; }   /* easier to hit with a thumb */
+.gb .gb-quiet:hover { color: var(--dark); }
+.gb-left { margin-left: auto; font-size: .88rem; color: var(--ink-soft); white-space: nowrap; }
+.gb-form.is-sending :is(textarea, .gb-name, .gb-quiet) { opacity: .6; }
+
+
+@media (max-width: 1099.98px) {
+    .gb-title br { display: none; }
+    .gb-in { display: block; }
+    .gb-side { margin-bottom: 4rem; }
+    .gb-entry { max-width: 360px; }
+    .gb-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gb-lead, .gb-col:nth-of-type(1) { border-left: 0; padding-left: 0; }
+    .gb-older, .gb-none { padding-left: 0; }
+}
+@media (max-width: 699.98px) {
+    .gb { padding: 6rem 1rem; }
+    .gb-title { font-size: 3.5rem; }
+    .gb-side { margin-bottom: 3rem; }
+    .gb-page { display: block; }
+    .gb-lead { gap: 18px; min-height: 0; padding: 0 0 2.75rem; }
+    .gb-lead .gb-print { width: 184.8px; }
+    .gb-lead .gb-note { font-size: 1.45rem; }
+    .gb-lead.is-l .gb-note { font-size: 1.75rem; }
+    .gb-lead.is-s .gb-note { font-size: 1.06rem; line-height: 1.4; }
+    .gb-col { padding: 0; border: 0; }
+    .gb-col .gb-person { display: flex; gap: 18px; align-items: center; }
+    .gb-col .gb-person + .gb-person { margin-top: 34px; }
+    .gb-col .gb-print { flex: none; width: 139.24px; }
+    .gb-col [dir=rtl] .gb-print { margin: 0; }
+    .gb-col .gb-words { flex: 1; min-width: 0; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gb *, .gb *::after { transition: none !important; animation: none !important; }
+}

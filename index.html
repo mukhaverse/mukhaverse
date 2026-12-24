@@ -17,6 +17,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#F9F4EB">
     <script>document.documentElement.classList.add("js")</script>
+    <!-- what "three" means to three.js's own add-ons (js/guestbook-stamp-3d.js). Nothing loads here; it has to
+         come before any script that imports, and stay the same address as in js/badge-3d.js -->
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +35,7 @@
     <link rel="stylesheet" href="css/record.css">
     <link rel="stylesheet" href="css/certifications.css">
     <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/guestbook.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/dealer.css">
@@ -606,6 +610,18 @@
             </div>
         </section>
 
+
+        <!-- the guestbook: js/guestbook.js shows it once there is somewhere to keep the notes, and fills it in -->
+        <section class="gb is-loading" id="guestbook" aria-labelledby="gb-heading" hidden>
+            <div class="gb-in">
+                <div class="gb-side">
+                    <h2 class="gb-title" id="gb-heading">Stamp <br>the page.</h2>
+                    <div class="gb-entry"></div>
+                </div>
+                <div class="gb-notes"></div>
+            </div>
+        </section>
+
     </div>
 
     <footer class="site-footer" id="site-footer">
@@ -667,6 +683,7 @@
     <script type="module" src="js/about.js"></script>
     <script type="module" src="js/projects.js"></script>
     <script type="module" src="js/record.js"></script>
+    <script type="module" src="js/guestbook.js"></script>
 
     <script>
         (function () {
