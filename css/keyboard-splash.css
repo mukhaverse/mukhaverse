@@ -15,7 +15,7 @@
 
     /* hairline's palette on the cream: warm greys, and the pressed key in wine */
     --hairline-plate: var(--cream, #F9F4EB);
-    --hairline-hi: var(--wine, #8C1C21);
+    --hairline-hi: var(--wine, #BC1C23);
     --hairline-edge: var(--line);
     --hairline-mid: var(--line-mid);
     --hairline-lo: var(--line-lo);
@@ -49,14 +49,14 @@
     font-variant-numeric: tabular-nums;
 }
 #splash .track { flex: 1; height: 1px; background: var(--splash-line); position: relative; }
-#splash .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--wine, #8C1C21); }
+#splash .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--wine, #BC1C23); }
 
 /* the caret, inside the hero title while it is typed */
 .splash-caret {
     position: absolute;
     width: .06em;
     height: .7em;
-    background: var(--wine, #8C1C21);
+    background: var(--wine, #BC1C23);
     animation: splash-blink 1s steps(1) infinite;
     pointer-events: none;
 }

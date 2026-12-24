@@ -31,7 +31,7 @@ Static single page hosted on GitHub Pages with a custom domain (CNAME). Visitors
 ## Brand Commitments
 
 - Playing-card identity is binding: custom ace artwork (assets/ace-of-*.svg), "SA" mark, personal logo (assets/1st-logo-*.svg), card-themed copy ("My Deck of Work", "Deal Me In"), 221B / A113 easter eggs, the jack-of-all-trades footer quote.
-- Display face Odibee Sans, body SN Pro, cream ground, deep red (#8C1C21) footer.
+- Display face Odibee Sans, body SN Pro, cream ground, deep red (#BC1C23) footer.
 
 ## Evidence on Hand
 

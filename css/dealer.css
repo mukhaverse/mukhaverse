@@ -30,7 +30,7 @@
     --dl-mid: var(--line-mid);
     --dl-lo: var(--line-lo);
     --dl-label: #857a70;   /* what each spot is for: dark enough to read at a glance */
-    --dl-hi: var(--wine, #8C1C21);
+    --dl-hi: var(--wine, #BC1C23);
 }
 .dealer-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .dealer-fig path {
