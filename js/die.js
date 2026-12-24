@@ -1,6 +1,6 @@
 // The die in the bottom-right corner (st.css): it shows which section is on
-// screen, one pip for the hero up to six once the footer is showing. On each
-// change the pips shrink away one by one, then the new face grows in.
+// screen, one pip for the hero up to six for the guestbook and the footer. On
+// each change the pips shrink away one by one, then the new face grows in.
 (function () {
     "use strict";
 
@@ -23,7 +23,7 @@
     const EASE_IN = "cubic-bezier(.55, 0, 1, .45)";
     const SPRING = "cubic-bezier(.3, 1.35, .5, 1)";
 
-    const sections = ["#hero", "#about", "#skills", "#projects", "#contact"]
+    const sections = ["#hero", "#about", "#skills", "#projects", "#contact", "#guestbook"]
         .map(s => document.querySelector(s));
     const phone = matchMedia("(max-width: 760px)");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
