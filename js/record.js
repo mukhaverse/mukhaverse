@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const THEMES = {
         leadership: {
             "--b-bg": "#161412", "--b-ink": "#f4efe6", "--b-soft": "rgba(244, 239, 230, 0.62)",
-            "--b-band": "#662020", "--b-band-ink": "#f4efe6", "--b-photo": "rgba(244, 239, 230, 0.08)",
+            "--b-band": "#BC1C23", "--b-band-ink": "#f4efe6", "--b-photo": "rgba(244, 239, 230, 0.08)",
             "--b-rule": "rgba(244, 239, 230, 0.16)", "--b-invert": 0
         },
         hackathon: {
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Shumokh's own badge: what the card returns to for awards and certificates
         default: {
             "--b-bg": "#ece4d6", "--b-ink": "#161412", "--b-soft": "rgba(91, 83, 77, 1)",
-            "--b-band": "#662020", "--b-band-ink": "#f4efe6", "--b-photo": "rgba(102, 32, 32, 0.08)",
+            "--b-band": "#BC1C23", "--b-band-ink": "#f4efe6", "--b-photo": "rgba(188, 28, 35, 0.08)",
             "--b-rule": "rgba(22, 20, 18, 0.14)", "--b-invert": 0.88
         }
     };
