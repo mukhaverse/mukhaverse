@@ -31,14 +31,7 @@
     .gb-side { position: sticky; top: 104px; }
 }
 
-.gb-title {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3rem, 6.6vw, 6rem);
-    line-height: 1;
-    color: var(--dark);
-    white-space: nowrap;
-}
+.gb-title { white-space: nowrap; }
 
 .gb button { font: inherit; color: var(--dark); background: none; border: 0; padding: 0; cursor: pointer; }
 .gb :focus-visible { outline: 2px solid var(--dark); outline-offset: 4px; border-radius: 2px; }
@@ -243,7 +236,6 @@
 }
 @media (max-width: 699.98px) {
     .gb { padding: 6rem 1rem; }
-    .gb-title { font-size: 3.5rem; }
     .gb-side { margin-bottom: 3rem; }
     .gb-page { display: block; }
     .gb-lead { gap: 18px; min-height: 0; padding: 0 0 2.75rem; }

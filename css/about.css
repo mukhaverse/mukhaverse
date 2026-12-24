@@ -5,8 +5,8 @@
    badge (badge-3d.js); elsewhere the flat one below flips edge-on.
    The copy beside it changes with the badge. Once the
    badges are done, one closing statement lights up word by word.
-   One typeface, no accent colour in the text: key words are marked
-   with a thin rule. The badge carries the colour. */
+   No accent colour in the text: key words are marked with a thin
+   rule. The badge carries the colour. */
 
 .about-section {
     --ink-hi: #f4efe6;
@@ -296,14 +296,14 @@ html:not(.js) .id-lanyard {
     display: none;
 }
 
+/* the biggest words here, so they wear the section titles' face and size */
 .id-title {
-    font-family: var(--font-body);
-    font-weight: 300;
-    font-size: clamp(2rem, 3.9vw, 3.6rem);
-    line-height: 1.04;
-    letter-spacing: -0.032em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--title-size);
+    line-height: 1;
     color: var(--ink-hi);
-    max-width: 16ch;
+    max-width: 13ch;
     text-wrap: balance;
 }
 
@@ -581,7 +581,7 @@ html:not(.js) .id-lanyard {
     }
 
     .id-title {
-        font-size: clamp(1.45rem, min(6.4vw, 3.8svh), 2rem);
+        font-size: clamp(2rem, 9vw, 2.6rem);
         max-width: none;
         text-wrap: balance;
     }
@@ -621,7 +621,7 @@ html:not(.js) .id-lanyard {
     .about-section.is-pinned .id-title {
         grid-column: 1;
         grid-row: 1;
-        font-size: clamp(1.45rem, 6.4vw, 1.85rem);
+        font-size: clamp(1.9rem, 9vw, 2.6rem);
         text-wrap: pretty;
         overflow-wrap: break-word;
     }

@@ -15,11 +15,6 @@
 }
 
 .contact-title {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 400;
-    color: var(--dark);
-    line-height: 1;
     margin-bottom: 1.25rem;
 }
 

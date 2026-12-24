@@ -53,6 +53,7 @@
     text-align: center;
     margin: auto;
     font-family: var(--font-display);
+    color: var(--dark);
 }
 
 

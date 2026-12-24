@@ -309,9 +309,6 @@
     }
 
 
-    .section-title {
-        font-size: 2.5rem;
-    }
 
 
 
@@ -334,10 +331,6 @@
     .contact-section {
         padding: 6rem 1rem;
         padding-bottom: 13rem;
-    }
-
-    .contact-title {
-        font-size: 3.5rem;
     }
 
     .contact-inner {

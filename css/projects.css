@@ -39,14 +39,6 @@
     padding-top: clamp(5rem, 13vh, 8rem);
 }
 
-.fx-heading {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3.2rem, 6vw, 5.5rem);
-    line-height: 0.9;
-    color: var(--dark);
-}
-
 /* the tray bleeds off the left edge; the number sits over its far end */
 .fx-deck {
     position: absolute;
@@ -539,7 +531,6 @@ button.fx-thumb:hover video {
 
     .fx-heading {
         padding-top: clamp(4.5rem, 12vh, 6rem);
-        font-size: clamp(3rem, 14vw, 4rem);
     }
 
     .fx-deck {
