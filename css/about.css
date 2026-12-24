@@ -5,8 +5,8 @@
    badge (badge-3d.js); elsewhere the flat one below flips edge-on.
    The copy beside it changes with the badge. Once the
    badges are done, one closing statement lights up word by word.
-   No accent colour in the text: key words are marked with a thin
-   rule. The badge carries the colour. */
+   One typeface, no accent colour in the text: key words are marked
+   with a thin rule. The badge carries the colour. */
 
 .about-section {
     --ink-hi: #f4efe6;
@@ -29,20 +29,28 @@
     white-space: nowrap;
 }
 
+/* undo the global uppercase `span` rule from cards.css without
+   out-ranking the class rules below */
+:where(.about-section) span {
+    font-size: inherit;
+    font-weight: inherit;
+    text-transform: none;
+}
+
 .about-section ::selection {
     background: var(--ink-hi);
     color: var(--dark);
 }
 
 .about-inner {
-    max-width: var(--page-box);
+    max-width: 1280px;
     margin: 0 auto;
     /* about half a screen of empty dark on each side, so the statement
        lands on its own before the skills arrive */
-    padding: clamp(12rem, 50vh, 36rem) var(--gutter);
+    padding: clamp(12rem, 50vh, 36rem) clamp(1.25rem, 5vw, 5rem) clamp(12rem, 50vh, 36rem);
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: var(--page-gap);
+    column-gap: clamp(2rem, 5vw, 5rem);
 }
 
 
@@ -83,6 +91,7 @@
 .about-stage {
     --card-w: clamp(210px, min(22vw, 44svh), 330px);
     --strap-h: clamp(140px, 27svh, 270px);
+    --gutter: clamp(1.25rem, 5vw, 5rem);
 
     position: relative;
 }
@@ -96,7 +105,7 @@
 
 .about-stage-inner {
     position: relative;
-    max-width: var(--page-box);
+    max-width: 1280px;
     height: 100svh;
     min-height: 560px;
     margin: 0 auto;
@@ -104,7 +113,7 @@
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    column-gap: var(--page-gap);
+    column-gap: clamp(2rem, 5vw, 5rem);
 }
 
 
@@ -138,9 +147,14 @@
 }
 
 .id-strap .strap {
-    fill: var(--dark);
-    stroke: var(--line-lo);
-    stroke-width: var(--line-w);
+    fill: #e7e1d7;
+}
+
+.id-strap .stitch {
+    fill: none;
+    stroke: rgba(22, 20, 18, 0.22);
+    stroke-width: 0.8;
+    stroke-dasharray: 3 3;
     vector-effect: non-scaling-stroke;
 }
 
@@ -151,6 +165,8 @@
     /* room for the clip above the card */
     padding-top: calc(var(--card-w) * 0.1);
     perspective: 1100px;
+    /* the shadow sits here, not on the card, so the punched slot casts one too */
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)) drop-shadow(0 24px 30px rgba(0, 0, 0, 0.7));
 }
 
 /* the ring and clip, sized against the card (44 × 60 on a 300px card) */
@@ -173,20 +189,34 @@
     z-index: 2;
 }
 
-.id-ring :is(.ring, .clip-hook, .clip-body) {
+.id-ring .ring {
     fill: none;
-    stroke: var(--line-lo);
-    stroke-width: var(--line-w);
-    vector-effect: non-scaling-stroke;
+    stroke: #a39c93;
+    stroke-width: 3;
 }
 
 .id-ring .clip-body {
-    fill: var(--dark);
+    fill: #b8b1a8;
+    stroke: #8e877e;
+    stroke-width: 1;
+}
+
+.id-ring .clip-shine {
+    fill: rgba(255, 255, 255, 0.55);
+}
+
+.id-ring .clip-hook {
+    fill: none;
+    stroke: #8e877e;
+    stroke-width: 3.5;
+    stroke-linecap: round;
 }
 
 
 /* ─── The flat badge: a canvas painted by badge-card.js ───── */
 .id-badge {
+    --sheen: 130%;
+
     position: relative;
     z-index: 1;
     width: var(--card-w);
@@ -194,7 +224,8 @@
     overflow: hidden;
     border-radius: calc(var(--card-w) * 0.0533);
     transform-origin: 50% 50%;
-    /* the slot punched out (13.6px down, 44.8 × 8 on a 300px card) */
+    /* the slot punched out, so the sheen doesn't cover the hole
+       (13.6px down, 44.8 × 8 on a 300px card) */
     -webkit-mask:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='8'%3E%3Crect width='45' height='8' rx='4'/%3E%3C/svg%3E") 50% calc(var(--card-w) * 0.0453) / calc(var(--card-w) * 0.1493) calc(var(--card-w) * 0.0267) no-repeat,
         linear-gradient(#000 0 0);
@@ -213,15 +244,20 @@
     height: 100%;
 }
 
-
-/* the 3D card's thin outline, so a black card doesn't sink into the black behind it */
+/* light catches the card as it turns over */
 .id-badge::after {
     content: "";
     position: absolute;
     inset: 0;
-    border: calc(var(--line-w) * 1px) solid var(--line-lo);
-    border-radius: inherit;
     pointer-events: none;
+    background: linear-gradient(105deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.28) 48%,
+        rgba(255, 255, 255, 0.06) 56%,
+        transparent 66%);
+    background-size: 250% 100%;
+    background-position: var(--sheen) 0;
+    mix-blend-mode: soft-light;
 }
 
 
@@ -268,14 +304,14 @@ html:not(.js) .id-lanyard {
     display: none;
 }
 
-/* the biggest words here, so they wear the section titles' face and size */
 .id-title {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: var(--title-size);
-    line-height: 1;
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(2rem, 3.9vw, 3.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.032em;
     color: var(--ink-hi);
-    max-width: 13ch;
+    max-width: 16ch;
     text-wrap: balance;
 }
 
@@ -294,7 +330,9 @@ html:not(.js) .id-lanyard {
 
 .about-bio {
     max-width: 44ch;
-    font: var(--text);
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.6;
     color: var(--ink-hi);
     text-wrap: pretty;
 }
@@ -512,6 +550,7 @@ html:not(.js) .id-lanyard {
         --strap-h: clamp(80px, 14svh, 116px);
         /* the flat rig (strap + clip + card) fits the badge space */
         --card-w: clamp(130px, min(52vw, (var(--badge-h) - var(--strap-h) - 20px) * 0.62), 210px);
+        --gutter: 1rem;
         /* total drop of the rig: strap + clip + badge */
         --rig-h: calc(var(--strap-h) - 4px + var(--card-w) * 0.1 + var(--card-w) / 0.68);
     }
@@ -519,7 +558,7 @@ html:not(.js) .id-lanyard {
     .about-inner {
         display: block;
         /* a longer run after the statement so it has a beat before contact */
-        padding: clamp(9rem, 45svh, 24rem) var(--gutter) clamp(14rem, 70svh, 34rem);
+        padding: clamp(9rem, 45svh, 24rem) 1rem clamp(14rem, 70svh, 34rem);
     }
 
     .about-statement {
@@ -550,7 +589,7 @@ html:not(.js) .id-lanyard {
     }
 
     .id-title {
-        font-size: clamp(2rem, 9vw, 2.6rem);
+        font-size: clamp(1.45rem, min(6.4vw, 3.8svh), 2rem);
         max-width: none;
         text-wrap: balance;
     }
@@ -590,7 +629,7 @@ html:not(.js) .id-lanyard {
     .about-section.is-pinned .id-title {
         grid-column: 1;
         grid-row: 1;
-        font-size: clamp(1.9rem, 9vw, 2.6rem);
+        font-size: clamp(1.45rem, 6.4vw, 1.85rem);
         text-wrap: pretty;
         overflow-wrap: break-word;
     }
@@ -617,7 +656,8 @@ html:not(.js) .id-lanyard {
 
     .about-bio {
         max-width: none;
-        line-height: 1.55;
+        font-size: clamp(1.06rem, 2.45svh, 1.18rem);
+        line-height: 1.5;
     }
 
     .about-bio--second {
@@ -666,10 +706,5 @@ html:not(.js) .id-lanyard {
 @media (max-width: 760px) and (max-height: 700px) {
     .about-stage {
         --badge-h: 57svh;
-    }
-
-    .about-bio {
-        font-size: 1rem;
-        line-height: 1.45;
     }
 }

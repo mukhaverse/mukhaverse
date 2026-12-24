@@ -162,7 +162,9 @@ function setupIdentities(section, panels, cards, flat) {
             flip = gsap.timeline()
                 .to(badge, { rotationY: dir * 90, duration: 0.24, ease: "power2.in" })
                 .call(() => flat.paint(to))
-                .fromTo(badge, { rotationY: -dir * 90 }, { rotationY: 0, duration: 0.8, ease: "back.out(1.5)" });
+                .fromTo(badge, { rotationY: -dir * 90 }, { rotationY: 0, duration: 0.8, ease: "back.out(1.5)" })
+                .fromTo(badge, { "--sheen": dir > 0 ? "130%" : "-30%" },
+                    { "--sheen": dir > 0 ? "-30%" : "130%", duration: 0.9, ease: "power2.out" }, "<");
             gsap.to(rig, {
                 keyframes: { rotation: [0, dir * 2.2, -dir * 1, dir * 0.35, 0], easeEach: "sine.inOut" },
                 duration: 1.3,
@@ -208,7 +210,7 @@ function setupIdentities(section, panels, cards, flat) {
                     if (reverted) return;
                     const phone = ctx.conditions.phone;
                     const made = await createBadge3D(stageInner, lanyard, cards, logo,
-                        phone ? { parked: !entered, fit: 0.63, fitW: 0.92, drop: 0.58 } : { parked: !entered });
+                        phone ? { parked: !entered, fit: 0.63, fitW: 0.92, drop: 0.58, light: true } : { parked: !entered });
                     if (!made) return;
                     if (reverted) { made.destroy(); return; }
                     engine = made;

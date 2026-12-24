@@ -1,9 +1,7 @@
 // The 3D badge: three.js draws it, a small Verlet solver swings it.
 // about.js only imports this on wide screens with motion allowed, and only
 // as About comes close, so three.js (~167 KB gzipped) never slows the first
-// load. It's drawn the way the site's other objects are (the tray, the
-// table, the stamp): a flat printed card on hardware in thin lines, no
-// lights and no shadows. The loop sleeps whenever the badge is off screen or has come to
+// load. The loop sleeps whenever the badge is off screen or has come to
 // rest, and wakes when it's touched or the role changes.
 import { CARD_W, CARD_H, SLOT, paintFront, paintBack, cardGround } from "./badge-card.js";
 
@@ -17,10 +15,11 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 // cards: one per role (readCard). parked: wait above the stage until drop().
 // fit / fitW: how much of the column's height / width the card may take
 // (whichever is tighter wins). drop: how far below the column's middle the
-// card's centre hangs, in card units (more drop, more strap).
+// card's centre hangs, in card units (more drop, more strap). light: phones, no drop shadow (it would
+// fall across the copy just under the card, and it saves the extra pass).
 // Resolves to null when three.js can't load or WebGL is off, so the flat
 // badge stays.
-export async function createBadge3D(host, column, cards, logo, { parked = false, fit = 0.55, fitW = 0.62, drop = 0.7 } = {}) {
+export async function createBadge3D(host, column, cards, logo, { parked = false, fit = 0.55, fitW = 0.62, drop = 0.7, light = false } = {}) {
     let THREE;
     try {
         THREE = await import(THREE_URL);
@@ -43,19 +42,27 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
     renderer.setPixelRatio(ratio);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = !light;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
     // a tight near/far range keeps depth precise, so the card's face and its
     // edge just behind it never flicker through each other
     const camera = new THREE.PerspectiveCamera(30, 1, 1, 60);
-
-    // the section's ground and the light end of the line greys (css/base.css)
-    const css = getComputedStyle(document.documentElement);
-    const [GROUND, LINE] = ["--dark", "--line-lo"].map((n) => css.getPropertyValue(n).trim());
-    const PEN = parseFloat(css.getPropertyValue("--line-w"));   // px
-    const flat = (color, side = THREE.FrontSide) => new THREE.MeshBasicMaterial({ color, side });
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3532, 1.2));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.3);
+    sun.position.set(2.5, 4, 7);
+    sun.castShadow = !light;
+    sun.shadow.mapSize.setScalar(1024);
+    Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
+    scene.add(sun);
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.45 }));
+    wall.position.z = -1.4;
+    wall.receiveShadow = true;
+    scene.add(wall);
 
     // ─── The card: two painted faces, an edge, the clip and ring ─
+    // the faces' canvas is also their emissive map, so the colours stay true.
     // resize() sizes it to the card's real size on screen and it's drawn
     // without mipmaps, so the text is as sharp as the screen allows
     const makeFace = () => {
@@ -65,7 +72,10 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
         tex.generateMipmaps = false;
         tex.minFilter = THREE.LinearFilter;
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5 });
+        const mat = new THREE.MeshStandardMaterial({
+            map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.45,
+            roughness: 0.42, metalness: 0, alphaTest: 0.5
+        });
         return { cv, tex, mat };
     };
     const front = makeFace(), back = makeFace();
@@ -80,77 +90,58 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
     const backMesh = new THREE.Mesh(faceGeo, back.mat);
     backMesh.rotation.y = Math.PI;
     backMesh.position.z = -0.006;
+    for (const [m, f] of [[frontMesh, front], [backMesh, back]]) {
+        m.castShadow = true;
+        m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: f.tex, alphaTest: 0.5 });
+    }
     // the slot, in card units below the top edge
     const slotTop = (SLOT.top / CARD_W) * CW, slotBottom = (SLOT.bottom / CARD_W) * CW;
     // the edge fills the gap between the faces, stopping short of the slot
-    const edgeMat = flat(GROUND);
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xece4d6, roughness: 0.6 });
     const edgeTop = CH / 2 - slotBottom - 0.03, edgeBottom = -CH / 2 + 0.06;
     const edge = new THREE.Mesh(new THREE.BoxGeometry(CW - 0.12, edgeTop - edgeBottom, 0.006), edgeMat);
     edge.position.y = (edgeTop + edgeBottom) / 2;
     // the ring crosses the card's plane only at its top (above the card) and its
     // bottom (inside the slot); turned 0.6 rad so it reads as a loop, not a line
+    const metal = new THREE.MeshStandardMaterial({ color: 0xbdb6ad, metalness: 0.55, roughness: 0.32 });
     const RING_R = 0.12;
     const ringY = CH / 2 - (slotTop + slotBottom) / 2 + RING_R;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.014, 12, 40), metal);
+    ring.rotation.y = 0.6;
+    ring.position.y = ringY;
     // the clip hangs off the top of the ring on a short stem
+    const clipBody = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.07), metal);
+    clipBody.position.y = CH / 2 + CLIP - 0.08;
     const stemBottom = ringY + RING_R - 0.01, stemTop = CH / 2 + CLIP - 0.16;
-    // each part is a shape in the ground's colour with the same shape behind it, `t` bigger all
-    // round and seen from its far side, so only a line shows along its edge
-    const parts = [
-        { make: (t) => new THREE.TorusGeometry(RING_R, 0.018 + t, 12, 48), y: ringY, turn: 0.6 },
-        { make: (t) => new THREE.CylinderGeometry(0.02 + t, 0.02 + t, stemTop - stemBottom, 12), y: (stemTop + stemBottom) / 2 },
-        { make: (t) => new THREE.BoxGeometry(0.2 + 2 * t, 0.16 + 2 * t, 0.07), y: CH / 2 + CLIP - 0.08 }
-    ].map(({ make, y, turn = 0 }) => {
-        const g = new THREE.Group(), line = new THREE.Mesh(make(0), flat(LINE, THREE.BackSide));
-        g.add(new THREE.Mesh(make(0), flat(GROUND)), line);
-        g.position.y = y;
-        g.rotation.y = turn;
-        return { g, line, make };
-    });
-    // and the card has the same line round it, so a black one doesn't sink into the black behind it
-    const rim = new THREE.Mesh(new THREE.BufferGeometry(), flat(LINE, THREE.DoubleSide));
-    const CORNER = (16 / CARD_W) * CW;
-    const outline = (path, t) => {
-        const x = CW / 2 + t, y = CH / 2 + t, r = CORNER + t;
-        path.moveTo(-x + r, -y).lineTo(x - r, -y).absarc(x - r, -y + r, r, -Math.PI / 2, 0)
-            .lineTo(x, y - r).absarc(x - r, y - r, r, 0, Math.PI / 2)
-            .lineTo(-x + r, y).absarc(-x + r, y - r, r, Math.PI / 2, Math.PI)
-            .lineTo(-x, -y + r).absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
-        return path;
-    };
-    const rimAt = (t) => {
-        const shape = outline(new THREE.Shape(), t);
-        shape.holes.push(outline(new THREE.Path(), -0.01));
-        return new THREE.ShapeGeometry(shape, 12);
-    };
-    card.add(frontMesh, backMesh, edge, rim, ...parts.map((p) => p.g));
+    const hook = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, stemTop - stemBottom, 10), metal);
+    hook.position.y = (stemTop + stemBottom) / 2;
+    for (const m of [clipBody, hook, ring]) m.castShadow = true;
+    card.add(frontMesh, backMesh, edge, clipBody, hook, ring);
 
-    // ─── Straps: camera-facing ribbons, a line down each side ─
-    const STRAP_HALF = 0.08, SAMPLES = 56;
-    const strapCv = Object.assign(document.createElement("canvas"), { width: 128, height: 4 });
+    // ─── Straps: camera-facing ribbons, warm off-white with grey stitching ─
+    const strapCv = Object.assign(document.createElement("canvas"), { width: 64, height: 128 });
+    {
+        const g = strapCv.getContext("2d");
+        g.fillStyle = "#e7e1d7";
+        g.fillRect(0, 0, 64, 128);
+        g.fillStyle = "rgba(22, 20, 18, 0.22)";
+        for (let y = 0; y < 128; y += 16) { g.fillRect(8, y, 2, 8); g.fillRect(54, y, 2, 8); }
+    }
     const strapTex = new THREE.CanvasTexture(strapCv);
     strapTex.colorSpace = THREE.SRGBColorSpace;
-    strapTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const strapMat = new THREE.MeshBasicMaterial({ map: strapTex, side: THREE.DoubleSide });
-    // every line is PEN px wide whatever size the badge is drawn at (unit: world units per px)
-    const ink = (unit) => {
-        for (const { line, make } of parts) {
-            line.geometry.dispose();
-            line.geometry = make(PEN * unit);
-        }
-        rim.geometry.dispose();
-        rim.geometry = rimAt(PEN * unit);
-        const g = strapCv.getContext("2d"), w = (PEN * unit * strapCv.width) / (2 * STRAP_HALF);
-        g.fillStyle = GROUND;
-        g.fillRect(0, 0, strapCv.width, strapCv.height);
-        g.fillStyle = LINE;
-        g.fillRect(0, 0, w, strapCv.height);
-        g.fillRect(strapCv.width - w, 0, w, strapCv.height);
-        strapTex.needsUpdate = true;
-    };
-    const makeStrap = () => {
+    strapTex.wrapT = THREE.RepeatWrapping;
+    // lit like the card faces, so the off-white doesn't go grey in the shade
+    const strapMat = new THREE.MeshStandardMaterial({
+        map: strapTex, emissive: 0xffffff, emissiveMap: strapTex, emissiveIntensity: 0.4,
+        roughness: 0.85, side: THREE.DoubleSide
+    });
+    const STRAP_HALF = 0.08, SAMPLES = 56;
+    const makeStrap = (length) => {
         const pos = new Float32Array(SAMPLES * 6), uv = new Float32Array(SAMPLES * 4), idx = [];
+        const rep = length / (STRAP_HALF * 4);
         for (let i = 0; i < SAMPLES; i++) {
-            uv.set([0, 0.5, 1, 0.5], i * 4);
+            const v = (i / (SAMPLES - 1)) * rep;
+            uv.set([0, v, 1, v], i * 4);
             if (i < SAMPLES - 1) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
         }
         const geo = new THREE.BufferGeometry();
@@ -158,13 +149,12 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
         geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
         geo.setIndex(idx);
         const mesh = new THREE.Mesh(geo, strapMat);
+        mesh.castShadow = true;
         mesh.frustumCulled = false;
-        mesh.position.z = straps.length * 0.02;   // one crosses in front of the other
         scene.add(mesh);
         return { geo, pos };
     };
     const Z = new THREE.Vector3(0, 0, 1), tan = new THREE.Vector3(), side = new THREE.Vector3();
-    const straps = [];
     const updateStrap = (strap, rope) => {
         const curve = new THREE.CatmullRomCurve3(rope.map((p) => new THREE.Vector3(p.x, p.y, p.z)));
         const pts = curve.getPoints(SAMPLES - 1);
@@ -177,10 +167,11 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
             strap.pos.set([p.x - side.x, p.y - side.y, p.z - side.z, p.x + side.x, p.y + side.y, p.z + side.z], i * 6);
         }
         strap.geo.attributes.position.needsUpdate = true;
+        strap.geo.computeVertexNormals();
     };
 
     // ─── Physics: the card is seven points held rigid, each strap a chain ─
-    const P = [], L = [], ropes = [];
+    const P = [], L = [], ropes = [], straps = [];
     const pt = (x, y, z, w) => { const p = { x, y, z, px: x, py: y, pz: z, w, w0: w, rx: x, ry: y, rz: z }; P.push(p); return p; };
     const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
     const K = pt(0, CY + CH / 2 + CLIP, 0, 0.5);
@@ -204,7 +195,7 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
         L.push({ a: prev, b: K, r: seg, slack: true });
         rope.push(K);
         ropes.push(rope);
-        straps.push(makeStrap());
+        straps.push(makeStrap(dist(A, K)));
     }
 
     // tuned offline so a role change or the entrance settles, and the loop
@@ -358,7 +349,6 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         const unit = Math.max(CH / (fit * col.height), CW / (fitW * col.width));   // world units per CSS px
-        ink(unit);
         halfH = (unit * h) / 2;
         halfW = halfH * camera.aspect;
         const dx = (col.left + col.width / 2) - (box.left + w / 2);
