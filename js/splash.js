@@ -27,8 +27,8 @@
     const DOT = { x: 203, y: 812, r: 4.5 };
     const VB = { x: 180, y: 100, w: 820, h: 740 };
 
-    // the page's palette (base.css): --dark, --mid, --suit-red, and a hairline
-    const INK = "#161412", MID = "#3a3532", RED = "#EB1C24", LINE = "rgba(22,20,18,.18)";
+    // the page's palette (base.css): --dark, --mid, --wine, and a hairline
+    const INK = "#161412", MID = "#3a3532", RED = "#BC1C23", LINE = "rgba(22,20,18,.18)";
     const NS = "http://www.w3.org/2000/svg";
     const el = (tag, attrs, parent) => {
         const e = document.createElementNS(NS, tag);

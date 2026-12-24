@@ -210,7 +210,7 @@
 }
 
 .flip-card-back[data-ink="red"]{
-   --suit: var(--suit-red);
+   --suit: var(--wine);
 }
 
 .back-head{
