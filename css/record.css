@@ -15,14 +15,6 @@
     overflow: hidden;
 }
 
-/* undo the global uppercase `span` rule from cards.css without
-   out-ranking the class rules below */
-:where(.record-section) span {
-    font-size: inherit;
-    font-weight: inherit;
-    text-transform: none;
-}
-
 .record-pin {
     position: relative;
     max-width: 1280px;

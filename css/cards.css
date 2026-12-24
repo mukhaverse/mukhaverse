@@ -2,31 +2,6 @@
    margin: 0;
     padding: 0;
 }
-:root {
-    --dark: #000;
-    --light: #f9f4eb;
-    --light2: #f0ece5;
-    --accent-1: #e5d9f6;
-    --accent-2: #ffd2f3;
-    --accent-3: #fcdca6;
-}
-
- h1{
-    font-size: 1.5rem;
-    font-weight: 500;
- }
-
- p{
-    font-size: 1.1rem;
-    font-weight: 500;
- }
-
- span{
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    font-weight: 500;
- }
-
  .about {
     display: flex;
     justify-content: center;

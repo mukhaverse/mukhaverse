@@ -78,6 +78,7 @@ body.cert-lightbox-open {
 
 .cert-lightbox-meta {
     font-size: 0.8rem;
+    font-weight: 500;
     color: var(--muted);
     letter-spacing: 1px;
     text-transform: uppercase;

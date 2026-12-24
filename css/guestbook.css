@@ -14,8 +14,6 @@
     background: var(--cream);
     font-family: "SN Pro", "Readex Pro", system-ui, sans-serif;
 }
-/* css/cards.css sizes every p and span on the site; not in here */
-.gb :where(p, span) { font-size: inherit; font-weight: inherit; text-transform: none; }
 .gb[hidden], .gb [hidden] { display: none; }
 .gb.is-loading { min-height: 100svh; }
 

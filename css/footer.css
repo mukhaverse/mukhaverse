@@ -102,6 +102,10 @@
     margin-bottom: 1.75rem;
 }
 
+.footer-divider-dots {
+    font-size: 0.75rem;
+}
+
 .footer-divider-code {
     font-size: 0.7rem;
 }

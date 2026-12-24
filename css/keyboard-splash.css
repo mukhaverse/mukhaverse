@@ -62,11 +62,7 @@
 }
 @keyframes splash-blink { 50% { opacity: 0; } }
 
-/* the letter spans must stay plain text (cards.css styles every span) */
 .hero-title .ch {
-    font-size: inherit;
-    font-weight: inherit;
-    text-transform: inherit;
     white-space: pre;
 }
 .hero-title .splash-sr {

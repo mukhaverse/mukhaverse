@@ -29,14 +29,6 @@
     white-space: nowrap;
 }
 
-/* undo the global uppercase `span` rule from cards.css without
-   out-ranking the class rules below */
-:where(.about-section) span {
-    font-size: inherit;
-    font-weight: inherit;
-    text-transform: none;
-}
-
 .about-section ::selection {
     background: var(--ink-hi);
     color: var(--dark);

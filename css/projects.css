@@ -111,11 +111,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* (every span on the page is small caps by default, see cards.css) */
-.fx-count-now {
-    font-size: inherit;
-}
-
 .fx-count-of {
     font-size: 0.32em;
     color: var(--muted);
@@ -298,6 +293,7 @@ button.fx-thumb:hover video {
 
 .fx-shots-count {
     font-size: 0.9rem;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--ink-soft);
 }
