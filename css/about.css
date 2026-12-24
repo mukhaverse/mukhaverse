@@ -35,14 +35,14 @@
 }
 
 .about-inner {
-    max-width: 1280px;
+    max-width: var(--page-box);
     margin: 0 auto;
     /* about half a screen of empty dark on each side, so the statement
        lands on its own before the skills arrive */
-    padding: clamp(12rem, 50vh, 36rem) clamp(1.25rem, 5vw, 5rem) clamp(12rem, 50vh, 36rem);
+    padding: clamp(12rem, 50vh, 36rem) var(--gutter);
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
+    column-gap: var(--page-gap);
 }
 
 
@@ -83,7 +83,6 @@
 .about-stage {
     --card-w: clamp(210px, min(22vw, 44svh), 330px);
     --strap-h: clamp(140px, 27svh, 270px);
-    --gutter: clamp(1.25rem, 5vw, 5rem);
 
     position: relative;
 }
@@ -97,7 +96,7 @@
 
 .about-stage-inner {
     position: relative;
-    max-width: 1280px;
+    max-width: var(--page-box);
     height: 100svh;
     min-height: 560px;
     margin: 0 auto;
@@ -105,7 +104,7 @@
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    column-gap: clamp(2rem, 5vw, 5rem);
+    column-gap: var(--page-gap);
 }
 
 
@@ -542,7 +541,6 @@ html:not(.js) .id-lanyard {
         --strap-h: clamp(80px, 14svh, 116px);
         /* the flat rig (strap + clip + card) fits the badge space */
         --card-w: clamp(130px, min(52vw, (var(--badge-h) - var(--strap-h) - 20px) * 0.62), 210px);
-        --gutter: 1rem;
         /* total drop of the rig: strap + clip + badge */
         --rig-h: calc(var(--strap-h) - 4px + var(--card-w) * 0.1 + var(--card-w) / 0.68);
     }
@@ -550,7 +548,7 @@ html:not(.js) .id-lanyard {
     .about-inner {
         display: block;
         /* a longer run after the statement so it has a beat before contact */
-        padding: clamp(9rem, 45svh, 24rem) 1rem clamp(14rem, 70svh, 34rem);
+        padding: clamp(9rem, 45svh, 24rem) var(--gutter) clamp(14rem, 70svh, 34rem);
     }
 
     .about-statement {

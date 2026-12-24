@@ -1,6 +1,6 @@
 
 .contact-section {
-    padding: 7rem 3rem 11rem;
+    padding: 7rem var(--gutter) 11rem;
     background-color: var(--cream);
     margin-bottom: 6rem;
 }

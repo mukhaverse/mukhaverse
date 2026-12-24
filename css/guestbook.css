@@ -9,7 +9,7 @@
     --gb-line: #d9cfc2;
     --tone: var(--dark);       /* the colour of the character on the stamp */
     margin-top: -6rem;         /* .contact-section's bottom margin, which only counts once something follows it */
-    padding: 8.5rem clamp(16px, 7vw, 112px) 9rem;
+    padding: 8.5rem var(--gutter) 9rem;
     background: var(--cream);
     font-family: "SN Pro", "Readex Pro", system-ui, sans-serif;
 }
@@ -20,7 +20,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.72fr);
     column-gap: clamp(32px, 4.4vw, 72px);
-    max-width: 1340px;
+    max-width: var(--page);
     margin: 0 auto;
 }
 .gb-side { position: relative; top: 0; z-index: 4; align-self: start; }   /* over the notes: the stamp flies there */
@@ -235,7 +235,7 @@
     .gb-older, .gb-none { padding-left: 0; }
 }
 @media (max-width: 699.98px) {
-    .gb { padding: 6rem 1rem; }
+    .gb { padding: 6rem var(--gutter); }
     .gb-side { margin-bottom: 3rem; }
     .gb-page { display: block; }
     .gb-lead { gap: 18px; min-height: 0; padding: 0 0 2.75rem; }

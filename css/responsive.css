@@ -158,6 +158,7 @@
     }
 
     .hero-description {
+        --side: 1.25rem;
         max-width: 70%;
         font-size: clamp(2.2rem, 5vw, 2.7rem);
     }
@@ -188,8 +189,7 @@
 
 
     .contact-section {
-        padding: 6rem 1.5rem;
-        padding-bottom: 13rem;
+        padding: 6rem var(--gutter) 13rem;
     }
 
     .fan-stage {
@@ -295,6 +295,7 @@
     }
 
     .hero-description {
+        --side: 0.5rem;
         max-width: 70%;
         font-size: clamp(1.4rem, 5vw, 1.7rem);
     }
@@ -327,11 +328,6 @@
         padding: 2.25rem 1.25rem 1.5rem;
     }
 
-
-    .contact-section {
-        padding: 6rem 1rem;
-        padding-bottom: 13rem;
-    }
 
     .contact-inner {
         gap: 2rem;

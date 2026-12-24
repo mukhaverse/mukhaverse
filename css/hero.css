@@ -139,6 +139,9 @@
     max-width: 55%;
     font-size: clamp(1.5rem, 2vw, 2.6rem);
     margin-top: -2.5rem;
+    /* on the page's left edge, like every title below (--side is .hero's own padding) */
+    --side: 2rem;
+    margin-left: max(var(--gutter) - var(--side), 50% - var(--page) / 2);
     /* color: red; */
 }
 

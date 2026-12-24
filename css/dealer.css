@@ -1,7 +1,7 @@
 /* the dealer, built by js/dealer.js: the shoe takes the fan's place and gets the bigger column */
 .contact-inner.has-dealer {
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
-    max-width: 1240px;
+    max-width: var(--page);
     gap: 3rem;
 }
 

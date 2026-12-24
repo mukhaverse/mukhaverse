@@ -8,7 +8,6 @@
    (project-spread.js); a project with one shot opens nothing. */
 
 .projects-section {
-    --fx-gutter: clamp(1rem, 4vw, 3rem);
     /* the Riffle's lines, drawn on the section's own ground */
     --hairline-plate: var(--cream);
     --hairline-hi: var(--wine);
@@ -23,10 +22,10 @@
 .fx {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(2rem, 6vw, 6rem);
-    max-width: 1320px;
+    column-gap: var(--page-gap);
+    max-width: var(--page-box);
     margin: 0 auto;
-    padding: 0 var(--fx-gutter);
+    padding: 0 var(--gutter);
 }
 
 
@@ -42,7 +41,7 @@
 /* the tray bleeds off the left edge; the number sits over its far end */
 .fx-deck {
     position: absolute;
-    left: calc(var(--fx-gutter) * -1 - 7vw);
+    left: calc(var(--gutter) * -1 - 7vw);
     bottom: -4vh;
     width: min(50vw, 720px);
 }
@@ -544,7 +543,7 @@ button.fx-thumb:hover video {
         bottom: auto;
         width: auto;
         height: calc(124px + var(--corner-room));
-        margin: 1.25rem calc(var(--fx-gutter) * -1) 0;
+        margin: 1.25rem calc(var(--gutter) * -1) 0;
         overflow: hidden;
         background: var(--cream);
         border-bottom: 1px solid var(--hairline);
@@ -563,7 +562,7 @@ button.fx-thumb:hover video {
     .fx-now {
         top: calc(50% + var(--corner-room) / 2);
         right: auto;
-        left: var(--fx-gutter);
+        left: var(--gutter);
         translate: 0 -50%;
         display: flex;
         align-items: baseline;
