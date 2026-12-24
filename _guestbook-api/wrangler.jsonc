@@ -1,0 +1,39 @@
+// Cloudflare settings for the guestbook: one Worker and one D1 database.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shumokh-guestbook",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+
+  "d1_databases": [
+    { "binding": "DB", "database_name": "guestbook", "migrations_dir": "migrations" }
+  ],
+
+  // Nothing here is secret. Secrets are set with `npx wrangler secret put <NAME>`:
+  //   SESSION_SECRET         signs the sign-in cookie and scrambles IP addresses
+  //   GITHUB_CLIENT_SECRET   when SIGN_IN is "github"
+  //   ADMIN_PASSWORD         when SIGN_IN is "password" (16 characters or more)
+  "vars": {
+    "ALLOWED_ORIGINS": "https://shumokh.dev,https://www.shumokh.dev",
+    "SIGN_IN": "github",
+    "GITHUB_CLIENT_ID": "",
+    // The only GitHub account that can sign in, by its number (names can change).
+    "ADMIN_GITHUB_ID": "178550280"
+  },
+
+  // Quick limits per visitor, held in memory by Cloudflare. The slower ones
+  // (per ten minutes, per day, everyone together) are in src/limits.js.
+  "ratelimits": [
+    { "name": "RL_READ", "namespace_id": "2201", "simple": { "limit": 120, "period": 60 } },
+    { "name": "RL_WRITE", "namespace_id": "2202", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_LOGIN", "namespace_id": "2203", "simple": { "limit": 10, "period": 60 } }
+  ],
+
+  // Every night: empty the bin of old notes and forget finished limits.
+  "triggers": { "crons": ["17 0 * * *"] },
+
+  // Errors only. Cloudflare's per-visit logs would keep IP addresses, so they are off.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false }, "traces": { "enabled": false } }
+}
