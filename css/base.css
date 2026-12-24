@@ -107,13 +107,14 @@ a {
 }
 
 
-/* the same type as about's role titles (.id-title in css/about.css). The display
-   face is for the name in the hero */
+/* the type of about's role titles (.id-title in css/about.css), a step heavier so it
+   leads the titles inside its section. The display face is for the name in the hero */
 .section-title {
     font-family: var(--font-body);
-    font-size: clamp(2.1rem, 3.9vw, 3.6rem);
-    font-weight: 300;
+    font-size: clamp(2.4rem, 3.9vw, 3.6rem);
+    font-weight: 500;
     line-height: 1.04;
     letter-spacing: -0.032em;
     color: var(--dark);
+    text-wrap: balance;
 }
