@@ -12,24 +12,20 @@ export const SLOT = { top: 13.6, bottom: 21.6, width: 44.8 };
 const BAND_Y = 35.2, BAND_H = 38;
 const SANS = '"SN Pro", "Segoe UI", system-ui, sans-serif';
 
-// the site's own inks (css/base.css), so the badges sit with the aces and the stamps.
-// Each keeps its organisation's layout and logo, printed in wine, black and cream
-const css = getComputedStyle(document.documentElement);
-const [WINE, INK, CREAM, GREY] = ["--wine", "--dark", "--cream", "--line-mid"].map((n) => css.getPropertyValue(n).trim());
-const PAPER = "#ffffff";                            // the aces' white
-const SOFT = "rgba(249, 244, 235, 0.68)", SOFT_INK = "rgba(22, 20, 18, 0.62)";
-
 // colours per data-theme
 const THEMES = {
-    // University of Jeddah: after the university app's e-card, wine with a cream edge
-    student: { bg: WINE, ink: CREAM, soft: SOFT, edge: CREAM, photo: CREAM, person: INK, invert: 0 },
-    // Tuwaiq Club: the club's own card, white between wine bands
-    club:    { bg: PAPER, ink: INK, soft: SOFT_INK, band: WINE, bandInk: CREAM, invert: 1 },
-    // GDG on Campus: the committee's own member card, black (a step up from the section's)
-    gdg:     { bg: "#2b2724", ink: CREAM, soft: SOFT, line: GREY, invert: 0 },
-    // EG & VR Club: white card under the club's logo
-    egvr:    { bg: PAPER, ink: INK, soft: SOFT_INK, title: WINE, bar: WINE, photo: CREAM, person: INK,
-               rule: "rgba(22, 20, 18, 0.18)", invert: 1 }
+    // University of Jeddah: after the university app's e-card, deep navy with the
+    // next card's blue-grey edge and a lime accent
+    student: { bg: "#022855", ink: "#ffffff", soft: "rgba(255, 255, 255, 0.6)", label: "#9fb0c6", edge: "#77a6ba",
+               lime: "#c5d86d", photo: "#e8f3fa", person: "#3c424a", invert: 0 },
+    // Tuwaiq Club: the club's own card, black between purple bands
+    club:    { bg: "#121212", ink: "#ffffff", soft: "rgba(255, 255, 255, 0.72)", purple: "#4a2db3", name: "#f6a33b", tag: "#9ec5ff",
+               invert: 0 },
+    // GDG on Campus: the committee's own member card, dark slate
+    gdg:     { bg: "#1e2a34", ink: "#ffffff", soft: "rgba(255, 255, 255, 0.72)", invert: 0 },
+    // EG & VR Club: light card under the club's logo, its blue-to-green gradient on the rule and the role
+    egvr:    { bg: "#f6f9fb", ink: "#0f1d3a", soft: "rgba(15, 29, 58, 0.62)", titleGrad: ["#3fa9f5", "#4fd1c5", "#79d94f"],
+               photo: "#e7eef5", person: "#b4c3d3", rule: "rgba(15, 29, 58, 0.18)", invert: 0.88 }
 };
 
 export const fontsReady = Promise.all(
@@ -48,19 +44,16 @@ export const logoReady = loadImage("assets/1st-Logo-inv-gry.svg");
 
 // the GDG committee's pattern strip, from the real card
 let gdgPattern = null;
-const patternReady = loadImage("assets/gdg-pattern.png").then((img) => {
-    // blue and red to wine, green to black, yellow to grey
-    gdgPattern = img && reink(img, (h) => h < 25 || h > 180 ? WINE : h > 80 ? INK : GREY);
-});
+const patternReady = loadImage("assets/gdg-pattern.png").then((img) => { gdgPattern = img; });
 
-// the University of Jeddah's own logo (from uj.edu.sa), drawn cream on the student card
+// the University of Jeddah's own logo (from uj.edu.sa), drawn white on the student card
 let ujLogo = null;
-const ujReady = loadImage("assets/uj-logo.svg").then((img) => { ujLogo = img && tint(img, CREAM); });
+const ujReady = loadImage("assets/uj-logo.svg").then((img) => { ujLogo = img && tint(img, "#ffffff"); });
 
 // the EG & VR club's controller mark and wordmark, cut from the club's logo
 let egMark = null, egWord = null;
 const egReady = Promise.all([loadImage("assets/eg-mark.png"), loadImage("assets/eg-word.png")])
-    .then(([m, w]) => { egMark = m && reink(m, () => WINE); egWord = w && tint(w, INK); });
+    .then(([m, w]) => { egMark = m; egWord = w; });
 
 // everything the fronts need before they're painted
 export const cardReady = Promise.all([fontsReady, patternReady, ujReady, egReady]);
@@ -75,28 +68,6 @@ function tint(img, color) {
     ctx.globalCompositeOperation = "source-in";
     ctx.fillStyle = color;
     ctx.fillRect(0, 0, cv.width, cv.height);
-    return cv;
-}
-
-// a full-colour picture in the site's inks: ink(hue) says what each colour turns to, the darks turn
-// black and the whites stay white. How strong a colour was is how much ink goes down, so edges stay smooth
-function reink(img, ink) {
-    const cv = document.createElement("canvas");
-    cv.width = img.width;
-    cv.height = img.height;
-    const ctx = cv.getContext("2d");
-    ctx.drawImage(img, 0, 0);
-    const data = ctx.getImageData(0, 0, cv.width, cv.height), d = data.data;
-    const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
-    for (let k = 0; k < d.length; k += 4) {
-        const [r, g, b] = [d[k], d[k + 1], d[k + 2]];
-        const hi = Math.max(r, g, b), lo = Math.min(r, g, b), c = hi - lo;
-        const hue = !c ? 0 : 60 * (hi === r ? ((g - b) / c + 6) % 6 : hi === g ? (b - r) / c + 2 : (r - g) / c + 4);
-        const to = rgb(hi < 110 || c < 12 ? INK : ink(hue));
-        const much = Math.min(1, hi < 110 || c < 12 ? 1 - lo / 239 : c / 90);
-        for (let n = 0; n < 3; n++) d[k + n] = 255 + (to[n] - 255) * Math.max(0, much);
-    }
-    ctx.putImageData(data, 0, 0);
     return cv;
 }
 
@@ -197,19 +168,25 @@ function paintStandard(ctx, t, card) {
     paintBody(ctx, t, card, BAND_Y + BAND_H + 16, 144, 180);
 }
 
-// EG & VR: the club's mark and wordmark, a wine rule, then the usual body
+const gradient = (ctx, colors, x0, x1) => {
+    const g = ctx.createLinearGradient(x0, 0, x1, 0);
+    colors.forEach((c, k) => g.addColorStop(k / (colors.length - 1), c));
+    return g;
+};
+
+// EG & VR: the club's mark and wordmark, a gradient rule, then the usual body
 function paintEgLogo(ctx, t, card) {
     ctx.fillStyle = t.bg;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
     if (egMark) ctx.drawImage(egMark, (CARD_W - 150) / 2, 32, 150, 150 * egMark.height / egMark.width);
     if (egWord) ctx.drawImage(egWord, (CARD_W - 104) / 2, 118, 104, 104 * egWord.height / egWord.width);
-    ctx.fillStyle = t.bar;
+    ctx.fillStyle = gradient(ctx, t.titleGrad, 0, CARD_W);
     ctx.fillRect(0, 152, CARD_W, 4);
     paintBody(ctx, t, card, 168, 110, 132);
 }
 
 // University of Jeddah, after the app's e-card: white logo, faint sails behind,
-// round photo, name and role, label rows, the university's name over a rule
+// round photo, name and role, label rows, the university's name over a lime rule
 const EDGE_W = 30;
 const ECARD_ROWS = [["Major", "Software Engineering"], ["College", "Computer Science & Eng."], ["Years", "2023 – 2027"]];
 function paintEcard(ctx, t, card) {
@@ -253,7 +230,7 @@ function paintEcard(ctx, t, card) {
     ECARD_ROWS.forEach(([label, value], k) => {
         const y = 222 + k * 26;
         ctx.font = `400 13.5px ${SANS}`;
-        ctx.fillStyle = t.soft;
+        ctx.fillStyle = t.label;
         ctx.textAlign = "left";
         ctx.fillText(label, 26, y);
         ctx.font = `500 13.5px ${SANS}`;
@@ -266,7 +243,7 @@ function paintEcard(ctx, t, card) {
     ctx.fillStyle = t.ink;
     ctx.font = `600 18px ${SANS}`;
     ctx.fillText("University of Jeddah", mid, 348);
-    ctx.fillStyle = t.ink;
+    ctx.fillStyle = t.lime;
     ctx.fillRect(mid - 22, 360, 44, 2);
     ctx.fillStyle = t.soft;
     ctx.font = `500 11.5px ${SANS}`;
@@ -307,7 +284,8 @@ function paintBody(ctx, t, card, py, pw, ph) {
     const blockH = 16 + 27 + (lines.length - 1) * lh + 5;   // name cap height to the last descender
     const nameBase = py + ph + (footY - (py + ph) - blockH) / 2 + 16;
     lines.forEach((line, k) => {
-        ctx.fillStyle = t.title;
+        const w = ctx.measureText(line).width;
+        ctx.fillStyle = t.titleGrad ? gradient(ctx, t.titleGrad, (CARD_W - w) / 2, (CARD_W + w) / 2) : t.title;
         ctx.fillText(line, CARD_W / 2, nameBase + 27 + k * lh);
     });
     ctx.font = `700 22px ${SANS}`;
@@ -338,7 +316,7 @@ function paintGdg(ctx, t, card) {
     ctx.beginPath();
     ctx.roundRect(CARD_W / 2, top, PAT_W, ph, 10);
     ctx.clip();
-    ctx.fillStyle = PAPER;
+    ctx.fillStyle = "#f1f3f4";
     ctx.fillRect(CARD_W / 2, top, PAT_W, ph);
     if (gdgPattern) {
         const s = Math.max(PAT_W / gdgPattern.width, ph / gdgPattern.height);
@@ -351,12 +329,12 @@ function paintGdg(ctx, t, card) {
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(px, top, pw, ph, 12);
-    ctx.fillStyle = CREAM;
+    ctx.fillStyle = "#ffffff";
     ctx.fill();
     ctx.clip();
     drawPerson(ctx, px + pw * 0.1, top + ph - 18, pw * 0.8, t.bg);
     ctx.restore();
-    ctx.strokeStyle = t.line;
+    ctx.strokeStyle = "#5f6368";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(px, top, pw, ph, 12);
@@ -387,7 +365,7 @@ function paintGdg(ctx, t, card) {
     ctx.fillText(line2, x0 + 42, 412);
 }
 
-// "CLUB" in the club's blocky letters, then its three squares, all in one ink
+// "CLUB" in the club's blocky letters, then its three squares
 const CLUB_GLYPHS = {
     C: ["####", "#...", "#...", "#...", "####"],
     L: ["#...", "#...", "#...", "#...", "####"],
@@ -405,21 +383,22 @@ function drawClub(ctx, cx, top, u, ink) {
     }
     x += 0.4 * u;
     const s = u * 1.15;
-    [[0, 0.2], [1.3, 1.95], [0, 3.7]].forEach(([dx, dy]) => {
+    [["#4cc4e6", 0, 0.2], ["#f7931e", 1.3, 1.95], ["#9468f2", 0, 3.7]].forEach(([c, dx, dy]) => {
+        ctx.fillStyle = c;
         ctx.fillRect(x + dx * u, top + dy * u, s, s);
     });
 }
 
-// Tuwaiq Club: partner marks on a wine band, the club logo on white,
-// the photo in a wine circle, name and role on a wine panel
+// Tuwaiq Club: partner marks on a purple band, the club logo on black,
+// the photo in a purple circle, name and role on a purple panel
 function paintTuwaiq(ctx, t, card) {
     ctx.fillStyle = t.bg;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
-    ctx.fillStyle = t.band;
+    ctx.fillStyle = t.purple;
     ctx.fillRect(0, 0, CARD_W, 108);
 
     ctx.textAlign = "center";
-    ctx.fillStyle = t.bandInk;
+    ctx.fillStyle = t.ink;
     ctx.font = `500 9px ${SANS}`;
     ctx.fillText("أكاديمية طويق", 58, 70);
     ctx.fillText("جامعة جدة", 244, 70);
@@ -428,44 +407,45 @@ function paintTuwaiq(ctx, t, card) {
     ctx.fillText("University of Jeddah", 244, 82);
     ctx.font = `700 13px ${SANS}`;
     ctx.fillText("Tuwaiq", CARD_W / 2, 70);
-    drawClub(ctx, CARD_W / 2, 74, 1.9, t.bandInk);
+    drawClub(ctx, CARD_W / 2, 74, 1.9, t.ink);
 
     ctx.fillStyle = t.ink;
     ctx.font = `700 40px ${SANS}`;
     ctx.fillText("Tuwaiq", CARD_W / 2, 162);
     drawClub(ctx, CARD_W / 2, 171, 5.6, t.ink);
 
-    // photo: the wine circle with the stand-in, and the pixel confetti around it
+    // photo: the purple circle with the stand-in, and the pixel confetti around it
     const cx = CARD_W / 2, cy = 272, r = 64;
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = t.band;
+    ctx.fillStyle = t.purple;
     ctx.fill();
     ctx.clip();
-    drawPerson(ctx, cx - 50, 330, 100, t.bandInk);
+    drawPerson(ctx, cx - 50, 330, 100, "#ffffff", 0.94);
     ctx.restore();
-    [[t.band, 63, 252, 10], [t.bandInk, 103, 251, 5], [t.ink, 90, 230, 3.5], [t.ink, 82, 279, 6],
-     [t.band, 204, 254, 6], [t.band, 216, 254, 6], [t.band, 210, 260, 6], [t.band, 222, 260, 6]]
+    [["#9468f2", 63, 252, 10], ["#ffffff", 103, 251, 5], ["#4cc4e6", 90, 230, 3.5], ["#f7931e", 82, 279, 6],
+     ["#9468f2", 204, 254, 6], ["#9468f2", 216, 254, 6], ["#9468f2", 210, 260, 6], ["#9468f2", 222, 260, 6]]
         .forEach(([c, x, y, s]) => { ctx.fillStyle = c; ctx.fillRect(x, y, s, s); });
 
-    ctx.fillStyle = t.band;
+    ctx.fillStyle = t.purple;
     ctx.beginPath();
     ctx.roundRect(5, 324, CARD_W - 10, 140, [16, 16, 0, 0]);
     ctx.fill();
-    ctx.fillStyle = t.bandInk;
+    ctx.fillStyle = t.name;
     ctx.font = `700 24px ${SANS}`;
     ctx.fillText("Shumokh Alsharif", CARD_W / 2, 362);
+    ctx.fillStyle = t.ink;
     ctx.font = `600 17px ${SANS}`;
     ctx.fillText(card.role, CARD_W / 2, 390);
-    ctx.fillStyle = SOFT;
+    ctx.fillStyle = t.tag;
     ctx.font = `500 8.5px ${SANS}`;
     ctx.textAlign = "left";
     ctx.fillText(card.footL, 30, 424);
     ctx.textAlign = "right";
     ctx.fillText(card.footR, CARD_W - 30, 424);
 
-    ctx.fillStyle = t.bandInk;
+    ctx.fillStyle = "#4cc4e6";
     ctx.fillRect(278, 8, 10, 6);
     ctx.fillRect(12, 428, 10, 6);
 }
