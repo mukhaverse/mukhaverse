@@ -8,7 +8,7 @@
   "preview_urls": false,
 
   "d1_databases": [
-    { "binding": "DB", "database_name": "guestbook", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "guestbook", "database_id": "a3f3c8e7-7677-4887-b5aa-da37c904dca6", "migrations_dir": "migrations" }
   ],
 
   // Nothing here is secret. Secrets are set with `npx wrangler secret put <NAME>`:
@@ -18,7 +18,7 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://shumokh.dev,https://www.shumokh.dev",
     "SIGN_IN": "github",
-    "GITHUB_CLIENT_ID": "",
+    "GITHUB_CLIENT_ID": "Ov23liyZKOq4qfKk7cDH",
     // The only GitHub account that can sign in, by its number (names can change).
     "ADMIN_GITHUB_ID": "178550280"
   },
