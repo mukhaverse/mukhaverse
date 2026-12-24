@@ -11,10 +11,10 @@
     /* the Riffle's lines, drawn on the section's own ground */
     --hairline-plate: var(--cream);
     --hairline-hi: var(--wine);
-    --hairline-edge: #4a433e;
-    --hairline-mid: #a79e94;
-    --hairline-lo: #dbd3c8;
-    --hairline-stroke: 1;
+    --hairline-edge: var(--line);
+    --hairline-mid: var(--line-mid);
+    --hairline-lo: var(--line-lo);
+    --hairline-stroke: var(--line-w);
     background-color: var(--cream);
     overflow-x: clip;
 }
@@ -131,7 +131,7 @@
     aspect-ratio: 16 / 10;
     padding: 0;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: #e7e1d7;
 }
@@ -238,7 +238,7 @@ button.fx-thumb:hover video {
     display: block;
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: #e7e1d7;
     cursor: pointer;
@@ -544,7 +544,7 @@ button.fx-thumb:hover video {
         margin: 1.25rem calc(var(--gutter) * -1) 0;
         overflow: hidden;
         background: var(--cream);
-        border-bottom: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--line-lo);
     }
 
     /* fixed size so the whole tray, pulled card included, fits the strip:

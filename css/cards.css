@@ -225,7 +225,7 @@
    display: flex;
    align-items: center;
    gap: 4cqw;
-   border-top: 1px solid var(--hairline);
+   border-top: 1px solid var(--line-lo);
    font: 600 7.2cqw/1.12 var(--font-body);
    color: var(--dark);
 }

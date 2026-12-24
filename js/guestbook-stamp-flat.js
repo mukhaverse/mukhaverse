@@ -1,7 +1,7 @@
 // The stamp without 3D: its rubber face seen straight on, with the edge of the block behind it.
 // It stands in while three.js loads, and for good where WebGL is off (js/guestbook-stamp-3d.js is the real one;
 // both answer to the same calls).
-import { calm, el, print, SUIT, PAPER } from "./guestbook-kit.js";
+import { calm, el, print, SUIT, PAPER, EDGE } from "./guestbook-kit.js";
 
 const gsap = window.gsap;
 
@@ -12,7 +12,7 @@ export function flatStamp(stage) {
 
     function show(i) {
         c = i;
-        const edge = el(`<svg class="gb-flat-edge" viewBox="0 -14 100 114" aria-hidden="true"><path d="${SUIT[c % 4]}" fill="${PAPER}" stroke="#5f5750" stroke-width=".7"/></svg>`);
+        const edge = el(`<svg class="gb-flat-edge" viewBox="0 -14 100 114" aria-hidden="true"><path d="${SUIT[c % 4]}" fill="${PAPER}" stroke="${EDGE}" stroke-width=".7"/></svg>`);
         art = print(c);
         box.replaceChildren(edge, art);
     }

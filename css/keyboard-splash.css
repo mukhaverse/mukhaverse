@@ -16,10 +16,10 @@
     /* hairline's palette on the cream: warm greys, and the pressed key in wine */
     --hairline-plate: var(--cream, #F9F4EB);
     --hairline-hi: var(--wine, #662020);
-    --hairline-edge: #5f5750;
-    --hairline-mid: #a99e93;
-    --hairline-lo: #e3dace;
-    --hairline-stroke: 1.2;
+    --hairline-edge: var(--line);
+    --hairline-mid: var(--line-mid);
+    --hairline-lo: var(--line-lo);
+    --hairline-stroke: var(--line-w);
 }
 
 #splash .kb {

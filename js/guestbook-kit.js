@@ -3,7 +3,7 @@ import { figure, silhouette, paleParts, faceBox, inSuit, isRed } from "./guestbo
 
 // the page's own colours, from css/base.css
 const css = getComputedStyle(document.documentElement);
-export const [PAPER, RED, INK] = ["--cream", "--wine", "--dark"].map((name) => css.getPropertyValue(name).trim());
+export const [PAPER, RED, INK, EDGE, LINE] = ["--cream", "--wine", "--dark", "--line", "--line-w"].map((name) => css.getPropertyValue(name).trim());
 export const NOTE_MAX = 140, NAME_MAX = 24;                         // counted in whole characters, emoji too
 
 const SUITS = ["Hearts", "Spades", "Clubs", "Diamonds"];

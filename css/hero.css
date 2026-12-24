@@ -174,7 +174,7 @@
     background-color: var(--mid);
     color: var(--cream);
     padding: 5px 10px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     border: none;
     font-size: 1rem;
 }

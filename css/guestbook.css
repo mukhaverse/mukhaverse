@@ -6,7 +6,6 @@
 @property --gb-s { syntax: "<number>"; inherits: true; initial-value: 1; }
 
 .gb {
-    --gb-line: #d9cfc2;
     --tone: var(--dark);       /* the colour of the character on the stamp */
     margin-top: -6rem;         /* .contact-section's bottom margin, which only counts once something follows it */
     padding: 8.5rem var(--gutter) 9rem;
@@ -94,7 +93,7 @@
 .gb-pip { display: block; width: 100%; height: 100%; }
 
 .gb-heads { display: grid; grid-template-columns: repeat(6, 1fr); margin: 8px -3px 0; }
-.gb .gb-heads button { padding: 2px 2px 0; overflow: hidden; border-bottom: 1px solid var(--gb-line); }
+.gb .gb-heads button { padding: 2px 2px 0; overflow: hidden; border-bottom: 1px solid var(--line-lo); }
 .gb .gb-heads [aria-pressed=true] { border-bottom: 2px solid var(--tone); }
 .gb-head { position: relative; display: block; aspect-ratio: 84 / 76; overflow: hidden; transform: translateY(4px); transition: transform .3s; }
 .gb-heads button:hover .gb-head { transform: none; }
@@ -132,7 +131,7 @@
     align-items: flex-end;
     min-height: 360px;
     padding: 0 32px 60px;
-    border-left: 1px solid var(--gb-line);
+    border-left: 1px solid var(--line-lo);
 }
 .gb-lead:focus { outline: none; }                    /* only focused by the script, to carry on reading from */
 .gb-lead .gb-print { flex: none; width: min(295px, 100% - 150px); }   /* smaller only from 1100 to 1280px, where the words would run out of room */
@@ -148,7 +147,7 @@
 .gb-col:nth-of-type(1) { grid-column: 1; grid-row: 2; }
 .gb-col:nth-of-type(2) { grid-column: 2; grid-row: 2; }
 .gb-col:nth-of-type(3) { grid-column: 3; grid-row: 1 / 3; padding-right: 0; }
-.has-more-than-one .gb-col { border-color: var(--gb-line); }
+.has-more-than-one .gb-col { border-color: var(--line-lo); }
 .gb-col .gb-person + .gb-person { margin-top: 46px; }
 .gb-col .gb-person:focus { outline: none; }
 .gb-col .gb-print { width: 186.44px; max-width: 100%; }
@@ -218,7 +217,7 @@
     color: var(--dark);
     background: none;
     border: 0;
-    border-bottom: 1px solid var(--gb-line);
+    border-bottom: 1px solid var(--line-lo);
     border-radius: 0;
     caret-color: var(--wine);
     transition: border-color .2s;

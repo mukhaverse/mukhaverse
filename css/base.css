@@ -27,7 +27,12 @@
     --gutter: clamp(1rem, 4vw, 3rem);
     --page-box: calc(var(--page) + 2 * var(--gutter));
     --page-gap: clamp(2rem, 6vw, 6rem);
-    --radius-sm:  3px;
+    /* the thin line drawings (splash, tray, table, stamp): one pen, three greys */
+    --line: #5f5750;
+    --line-mid: #a99e93;
+    --line-lo: #d9cfc2;
+    --line-w: 1.2;
+    --radius-sm:  6px;
     --radius-md:  10px;
     --radius-lg:  20px;
     /* reading text, wherever there's a paragraph of it */

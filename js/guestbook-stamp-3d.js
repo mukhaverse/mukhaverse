@@ -6,10 +6,10 @@ import * as THREE from "three";
 import { LineSegments2 } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/lines/LineMaterial.js";
-import { calm, tone, suit, standing, SUIT, INSET, PAPER } from "./guestbook-kit.js";
+import { calm, tone, suit, standing, SUIT, INSET, PAPER, EDGE, LINE } from "./guestbook-kit.js";
 
 const { gsap } = window;
-const EDGE = "#5f5750", DARK = "#2a2522", LINE = 1.35;
+const DARK = "#2a2522";
 const TAU = Math.PI * 2;
 
 // a suit's outline as points, in 100 units around its middle, y up, keeping only the points that matter
@@ -52,7 +52,7 @@ function createBoard(side, parts) {
     const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(0, 1, 0, -1, 1, 6000);
     camera.position.z = 3000;
     const inks = [], walls = [];
-    const ink = (color) => { const m = new LineMaterial({ color, linewidth: LINE }); inks.push(m); return m; };
+    const ink = (color) => { const m = new LineMaterial({ color, linewidth: Number(LINE) }); inks.push(m); return m; };
     const edge = ink(EDGE), dark = ink(DARK);
     const solid = (color) => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 
