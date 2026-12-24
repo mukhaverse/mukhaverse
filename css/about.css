@@ -214,6 +214,17 @@
 }
 
 
+/* the 3D card's thin outline, so a black card doesn't sink into the black behind it */
+.id-badge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: calc(var(--line-w) * 1px) solid var(--line-lo);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+
 /* ─── The 3D badge takes over once it has loaded ──────────── */
 /* it covers the whole stage so a thrown card can fly over the copy, but
    clicks pass through; badge-3d.js grabs only presses on the card */

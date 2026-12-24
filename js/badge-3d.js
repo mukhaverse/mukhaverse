@@ -106,7 +106,23 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
         g.rotation.y = turn;
         return { g, line, make };
     });
-    card.add(frontMesh, backMesh, edge, ...parts.map((p) => p.g));
+    // and the card has the same line round it, so a black one doesn't sink into the black behind it
+    const rim = new THREE.Mesh(new THREE.BufferGeometry(), flat(LINE, THREE.DoubleSide));
+    const CORNER = (16 / CARD_W) * CW;
+    const outline = (path, t) => {
+        const x = CW / 2 + t, y = CH / 2 + t, r = CORNER + t;
+        path.moveTo(-x + r, -y).lineTo(x - r, -y).absarc(x - r, -y + r, r, -Math.PI / 2, 0)
+            .lineTo(x, y - r).absarc(x - r, y - r, r, 0, Math.PI / 2)
+            .lineTo(-x + r, y).absarc(-x + r, y - r, r, Math.PI / 2, Math.PI)
+            .lineTo(-x, -y + r).absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+        return path;
+    };
+    const rimAt = (t) => {
+        const shape = outline(new THREE.Shape(), t);
+        shape.holes.push(outline(new THREE.Path(), -0.01));
+        return new THREE.ShapeGeometry(shape, 12);
+    };
+    card.add(frontMesh, backMesh, edge, rim, ...parts.map((p) => p.g));
 
     // ─── Straps: camera-facing ribbons, a line down each side ─
     const STRAP_HALF = 0.08, SAMPLES = 56;
@@ -121,6 +137,8 @@ export async function createBadge3D(host, column, cards, logo, { parked = false,
             line.geometry.dispose();
             line.geometry = make(PEN * unit);
         }
+        rim.geometry.dispose();
+        rim.geometry = rimAt(PEN * unit);
         const g = strapCv.getContext("2d"), w = (PEN * unit * strapCv.width) / (2 * STRAP_HALF);
         g.fillStyle = GROUND;
         g.fillRect(0, 0, strapCv.width, strapCv.height);
