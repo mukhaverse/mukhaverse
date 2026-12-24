@@ -51,9 +51,9 @@
     pointer-events: none;
 }
 
-/* the pulled card fills with wine and its lines turn cream, so the change
-   of card is seen even when the lift is missed. Hairline puts .hi on the
-   pulled card's face (.sil); the header, rules and punches come after it,
+/* the pulled card is marked like a highlighted line: a light wash of the
+   red under the lines, and the lines themselves in red. Hairline puts .hi on
+   the pulled card's face (.sil); the header, rules and punches come after it,
    the card's back edge right before it */
 .fx-riffle svg path {
     transition: fill 0.35s ease, stroke 0.35s ease;
@@ -61,25 +61,25 @@
 
 .fx-riffle svg .sil.hi,
 .fx-riffle svg .lo:has(+ .sil.hi) {
-    fill: var(--wine);
+    fill: color-mix(in srgb, var(--wine) 16%, var(--cream));
     stroke: var(--wine);
 }
 
 .fx-riffle svg .sil.hi ~ path {
-    stroke: var(--cream);
+    stroke: var(--wine);
 }
 
 .fx-riffle svg .sil.hi ~ path.lo {
-    stroke: rgba(249, 244, 235, 0.5);
+    stroke: color-mix(in srgb, var(--wine) 45%, var(--cream));
 }
 
 .fx-riffle svg .sil.hi ~ .dot {
-    fill: rgba(249, 244, 235, 0.35);
+    fill: color-mix(in srgb, var(--wine) 40%, var(--cream));
 }
 
 /* the punch that says which card it is */
 .fx-riffle svg .sil.hi ~ .dot:not(.off) {
-    fill: var(--cream);
+    fill: var(--wine);
 }
 
 .fx-now {
