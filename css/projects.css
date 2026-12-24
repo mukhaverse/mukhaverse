@@ -331,10 +331,8 @@ button.fx-thumb:hover video {
 
 .fx-desc,
 .deck-list {
-    font-size: 0.98rem;
-    line-height: 1.7;
-    font-weight: 300;
-    color: #474747;
+    font: var(--text);
+    color: var(--mid);
     max-width: 54ch;
 }
 

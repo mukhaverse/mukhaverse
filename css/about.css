@@ -321,9 +321,7 @@ html:not(.js) .id-lanyard {
 
 .about-bio {
     max-width: 44ch;
-    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-    font-weight: 300;
-    line-height: 1.6;
+    font: var(--text);
     color: var(--ink-hi);
     text-wrap: pretty;
 }
@@ -646,8 +644,7 @@ html:not(.js) .id-lanyard {
 
     .about-bio {
         max-width: none;
-        font-size: clamp(1.06rem, 2.45svh, 1.18rem);
-        line-height: 1.5;
+        line-height: 1.55;
     }
 
     .about-bio--second {
@@ -696,5 +693,10 @@ html:not(.js) .id-lanyard {
 @media (max-width: 760px) and (max-height: 700px) {
     .about-stage {
         --badge-h: 57svh;
+    }
+
+    .about-bio {
+        font-size: 1rem;
+        line-height: 1.45;
     }
 }

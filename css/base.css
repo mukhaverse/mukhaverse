@@ -30,6 +30,8 @@
     --radius-sm:  3px;
     --radius-md:  10px;
     --radius-lg:  20px;
+    /* reading text, wherever there's a paragraph of it */
+    --text: 300 1.0625rem/1.65 var(--font-body);
     --font-display: "Odibee Sans", sans-serif;
     --font-body:  "SN Pro", system-ui, -apple-system, BlinkMacSystemFont,
                     "Segoe UI", Roboto, sans-serif;

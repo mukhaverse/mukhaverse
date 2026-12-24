@@ -19,10 +19,8 @@
 }
 
 .contact-body {
-    font-size: 1rem;
-    font-weight: 300;
+    font: var(--text);
     color: var(--mid);
-    line-height: 1.7;
     max-width: 380px;
     margin-bottom: 1.5rem;
 }
