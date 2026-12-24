@@ -40,12 +40,6 @@
     --font-display: "Odibee Sans", sans-serif;
     --font-body:  "SN Pro", system-ui, -apple-system, BlinkMacSystemFont,
                     "Segoe UI", Roboto, sans-serif;
-    /* the big words of every section, in the display face */
-    --title-size: clamp(3.2rem, 6vw, 5.5rem);
-}
-
-@media (max-width: 760px) {
-    :root { --title-size: clamp(3rem, 14.4vw, 3.5rem); }
 }
 
 
@@ -113,10 +107,13 @@ a {
 }
 
 
+/* the same type as about's role titles (.id-title in css/about.css). The display
+   face is for the name in the hero */
 .section-title {
-    font-family: var(--font-display);
-    font-size: var(--title-size);
-    font-weight: 400;
+    font-family: var(--font-body);
+    font-size: clamp(2.1rem, 3.9vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
     color: var(--dark);
-    line-height: 1;
 }
