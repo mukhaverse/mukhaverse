@@ -8,14 +8,13 @@
    (project-spread.js); a project with one shot opens nothing. */
 
 .projects-section {
-    --fx-gutter: clamp(1rem, 4vw, 3rem);
     /* the Riffle's lines, drawn on the section's own ground */
     --hairline-plate: var(--cream);
     --hairline-hi: var(--wine);
-    --hairline-edge: #4a433e;
-    --hairline-mid: #a79e94;
-    --hairline-lo: #dbd3c8;
-    --hairline-stroke: 1;
+    --hairline-edge: var(--line);
+    --hairline-mid: var(--line-mid);
+    --hairline-lo: var(--line-lo);
+    --hairline-stroke: var(--line-w);
     background-color: var(--cream);
     overflow-x: clip;
 }
@@ -23,10 +22,10 @@
 .fx {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(2rem, 6vw, 6rem);
-    max-width: 1320px;
+    column-gap: var(--page-gap);
+    max-width: var(--page-box);
     margin: 0 auto;
-    padding: 0 var(--fx-gutter);
+    padding: 0 var(--gutter);
 }
 
 
@@ -39,18 +38,10 @@
     padding-top: clamp(5rem, 13vh, 8rem);
 }
 
-.fx-heading {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3.2rem, 6vw, 5.5rem);
-    line-height: 0.9;
-    color: var(--dark);
-}
-
 /* the tray bleeds off the left edge; the number sits over its far end */
 .fx-deck {
     position: absolute;
-    left: calc(var(--fx-gutter) * -1 - 7vw);
+    left: calc(var(--gutter) * -1 - 7vw);
     bottom: -4vh;
     width: min(50vw, 720px);
 }
@@ -60,9 +51,9 @@
     pointer-events: none;
 }
 
-/* the pulled card fills with wine and its lines turn cream, so the change
-   of card is seen even when the lift is missed. Hairline puts .hi on the
-   pulled card's face (.sil); the header, rules and punches come after it,
+/* the pulled card is marked like a highlighted line: a light wash of the
+   red under the lines, and the lines themselves in red. Hairline puts .hi on
+   the pulled card's face (.sil); the header, rules and punches come after it,
    the card's back edge right before it */
 .fx-riffle svg path {
     transition: fill 0.35s ease, stroke 0.35s ease;
@@ -70,25 +61,25 @@
 
 .fx-riffle svg .sil.hi,
 .fx-riffle svg .lo:has(+ .sil.hi) {
-    fill: var(--wine);
+    fill: color-mix(in srgb, var(--wine) 30%, var(--cream));
     stroke: var(--wine);
 }
 
 .fx-riffle svg .sil.hi ~ path {
-    stroke: var(--cream);
+    stroke: var(--wine);
 }
 
 .fx-riffle svg .sil.hi ~ path.lo {
-    stroke: rgba(249, 244, 235, 0.5);
+    stroke: color-mix(in srgb, var(--wine) 60%, var(--cream));
 }
 
 .fx-riffle svg .sil.hi ~ .dot {
-    fill: rgba(249, 244, 235, 0.35);
+    fill: color-mix(in srgb, var(--wine) 55%, var(--cream));
 }
 
 /* the punch that says which card it is */
 .fx-riffle svg .sil.hi ~ .dot:not(.off) {
-    fill: var(--cream);
+    fill: var(--wine);
 }
 
 .fx-now {
@@ -109,11 +100,6 @@
     font-size: clamp(5rem, 9vw, 8.5rem);
     line-height: 0.8;
     font-variant-numeric: tabular-nums;
-}
-
-/* (every span on the page is small caps by default, see cards.css) */
-.fx-count-now {
-    font-size: inherit;
 }
 
 .fx-count-of {
@@ -145,7 +131,7 @@
     aspect-ratio: 16 / 10;
     padding: 0;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: #e7e1d7;
 }
@@ -252,7 +238,7 @@ button.fx-thumb:hover video {
     display: block;
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: #e7e1d7;
     cursor: pointer;
@@ -298,6 +284,7 @@ button.fx-thumb:hover video {
 
 .fx-shots-count {
     font-size: 0.9rem;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--ink-soft);
 }
@@ -344,10 +331,8 @@ button.fx-thumb:hover video {
 
 .fx-desc,
 .deck-list {
-    font-size: 0.98rem;
-    line-height: 1.7;
-    font-weight: 300;
-    color: #474747;
+    font: var(--text);
+    color: var(--mid);
     max-width: 54ch;
 }
 
@@ -543,7 +528,6 @@ button.fx-thumb:hover video {
 
     .fx-heading {
         padding-top: clamp(4.5rem, 12vh, 6rem);
-        font-size: clamp(3rem, 14vw, 4rem);
     }
 
     .fx-deck {
@@ -557,10 +541,10 @@ button.fx-thumb:hover video {
         bottom: auto;
         width: auto;
         height: calc(124px + var(--corner-room));
-        margin: 1.25rem calc(var(--fx-gutter) * -1) 0;
+        margin: 1.25rem calc(var(--gutter) * -1) 0;
         overflow: hidden;
         background: var(--cream);
-        border-bottom: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--line-lo);
     }
 
     /* fixed size so the whole tray, pulled card included, fits the strip:
@@ -576,7 +560,7 @@ button.fx-thumb:hover video {
     .fx-now {
         top: calc(50% + var(--corner-room) / 2);
         right: auto;
-        left: var(--fx-gutter);
+        left: var(--gutter);
         translate: 0 -50%;
         display: flex;
         align-items: baseline;

@@ -1,6 +1,6 @@
 
 .contact-section {
-    padding: 7rem 3rem 11rem;
+    padding: 7rem var(--gutter) 11rem;
     background-color: var(--cream);
     margin-bottom: 6rem;
 }
@@ -15,19 +15,12 @@
 }
 
 .contact-title {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 400;
-    color: var(--dark);
-    line-height: 1;
     margin-bottom: 1.25rem;
 }
 
 .contact-body {
-    font-size: 1rem;
-    font-weight: 300;
+    font: var(--text);
     color: var(--mid);
-    line-height: 1.7;
     max-width: 380px;
     margin-bottom: 1.5rem;
 }

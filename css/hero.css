@@ -53,6 +53,7 @@
     text-align: center;
     margin: auto;
     font-family: var(--font-display);
+    color: var(--dark);
 }
 
 
@@ -138,6 +139,9 @@
     max-width: 55%;
     font-size: clamp(1.5rem, 2vw, 2.6rem);
     margin-top: -2.5rem;
+    /* on the page's left edge, like every title below (--side is .hero's own padding) */
+    --side: 2rem;
+    margin-left: max(var(--gutter) - var(--side), 50% - var(--page) / 2);
     /* color: red; */
 }
 
@@ -170,7 +174,7 @@
     background-color: var(--mid);
     color: var(--cream);
     padding: 5px 10px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     border: none;
     font-size: 1rem;
 }

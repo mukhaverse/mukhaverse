@@ -6,16 +6,12 @@
 @property --gb-s { syntax: "<number>"; inherits: true; initial-value: 1; }
 
 .gb {
-    --suit-red: #B4141C;       /* deeper than the site's, in here only. RED in js/guestbook-kit.js */
-    --gb-line: #d9cfc2;
     --tone: var(--dark);       /* the colour of the character on the stamp */
     margin-top: -6rem;         /* .contact-section's bottom margin, which only counts once something follows it */
-    padding: 8.5rem clamp(16px, 7vw, 112px) 9rem;
+    padding: 8.5rem var(--gutter) 9rem;
     background: var(--cream);
     font-family: "SN Pro", "Readex Pro", system-ui, sans-serif;
 }
-/* css/cards.css sizes every p and span on the site; not in here */
-.gb :where(p, span) { font-size: inherit; font-weight: inherit; text-transform: none; }
 .gb[hidden], .gb [hidden] { display: none; }
 .gb.is-loading { min-height: 100svh; }
 
@@ -23,7 +19,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.72fr);
     column-gap: clamp(32px, 4.4vw, 72px);
-    max-width: 1340px;
+    max-width: var(--page);
     margin: 0 auto;
 }
 .gb-side { position: relative; top: 0; z-index: 4; align-self: start; }   /* over the notes: the stamp flies there */
@@ -34,14 +30,7 @@
     .gb-side { position: sticky; top: 104px; }
 }
 
-.gb-title {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3rem, 6.6vw, 6rem);
-    line-height: 1;
-    color: var(--dark);
-    white-space: nowrap;
-}
+.gb-title { white-space: nowrap; }
 
 .gb button { font: inherit; color: var(--dark); background: none; border: 0; padding: 0; cursor: pointer; }
 .gb :focus-visible { outline: 2px solid var(--dark); outline-offset: 4px; border-radius: 2px; }
@@ -104,7 +93,7 @@
 .gb-pip { display: block; width: 100%; height: 100%; }
 
 .gb-heads { display: grid; grid-template-columns: repeat(6, 1fr); margin: 8px -3px 0; }
-.gb .gb-heads button { padding: 2px 2px 0; overflow: hidden; border-bottom: 1px solid var(--gb-line); }
+.gb .gb-heads button { padding: 2px 2px 0; overflow: hidden; border-bottom: 1px solid var(--line-lo); }
 .gb .gb-heads [aria-pressed=true] { border-bottom: 2px solid var(--tone); }
 .gb-head { position: relative; display: block; aspect-ratio: 84 / 76; overflow: hidden; transform: translateY(4px); transition: transform .3s; }
 .gb-heads button:hover .gb-head { transform: none; }
@@ -142,7 +131,7 @@
     align-items: flex-end;
     min-height: 360px;
     padding: 0 32px 60px;
-    border-left: 1px solid var(--gb-line);
+    border-left: 1px solid var(--line-lo);
 }
 .gb-lead:focus { outline: none; }                    /* only focused by the script, to carry on reading from */
 .gb-lead .gb-print { flex: none; width: min(295px, 100% - 150px); }   /* smaller only from 1100 to 1280px, where the words would run out of room */
@@ -158,14 +147,14 @@
 .gb-col:nth-of-type(1) { grid-column: 1; grid-row: 2; }
 .gb-col:nth-of-type(2) { grid-column: 2; grid-row: 2; }
 .gb-col:nth-of-type(3) { grid-column: 3; grid-row: 1 / 3; padding-right: 0; }
-.has-more-than-one .gb-col { border-color: var(--gb-line); }
+.has-more-than-one .gb-col { border-color: var(--line-lo); }
 .gb-col .gb-person + .gb-person { margin-top: 46px; }
 .gb-col .gb-person:focus { outline: none; }
 .gb-col .gb-print { width: 186.44px; max-width: 100%; }
 .gb-col [dir=rtl] .gb-print { margin-left: auto; }
 .gb-col .gb-words { display: flex; flex-direction: column; margin-top: 14px; }
 .gb-col cite { order: -1; }
-.gb-col .gb-note { margin-top: 6px; font-size: 1.03rem; line-height: 1.58; color: var(--mid); }
+.gb-col .gb-note { margin-top: 6px; font: var(--text); font-family: inherit; color: var(--mid); }
 
 .gb-none {
     grid-column: 1 / 4;
@@ -181,7 +170,17 @@
 @keyframes gb-late { from { opacity: 0; } }
 
 .gb-older { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: baseline; margin-top: 3.5rem; padding-left: 33px; font-size: .95rem; color: var(--ink-soft); }
-.gb :is(.gb-more, .gb-less, .gb-again) { font-weight: 500; border-bottom: 1px solid currentColor; padding: .3rem 0 .15rem; }
+/* the projects' links: a thin line under the words, wine when you point at it */
+.gb :is(.gb-more, .gb-less, .gb-again) {
+    padding: .25rem 0;
+    font-size: .9rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color .2s;
+}
+.gb :is(.gb-more, .gb-less, .gb-again):hover { text-decoration-color: var(--wine); }
 .gb .gb-again { margin-top: 1rem; font-size: .95rem; line-height: 1.6; letter-spacing: 0; }
 
 
@@ -205,7 +204,7 @@
     resize: none;
     overflow: hidden;
     overflow-wrap: anywhere;
-    caret-color: var(--suit-red);
+    caret-color: var(--wine);
 }
 .gb-name {
     display: block;
@@ -218,9 +217,9 @@
     color: var(--dark);
     background: none;
     border: 0;
-    border-bottom: 1px solid var(--gb-line);
+    border-bottom: 1px solid var(--line-lo);
     border-radius: 0;
-    caret-color: var(--suit-red);
+    caret-color: var(--wine);
     transition: border-color .2s;
 }
 .gb-name:focus { border-color: var(--tone); }
@@ -245,8 +244,7 @@
     .gb-older, .gb-none { padding-left: 0; }
 }
 @media (max-width: 699.98px) {
-    .gb { padding: 6rem 1rem; }
-    .gb-title { font-size: 3.5rem; }
+    .gb { padding: 6rem var(--gutter); }
     .gb-side { margin-bottom: 3rem; }
     .gb-page { display: block; }
     .gb-lead { gap: 18px; min-height: 0; padding: 0 0 2.75rem; }

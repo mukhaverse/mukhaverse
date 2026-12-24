@@ -13,13 +13,13 @@
     inset: 0;
     background: var(--cream, #F9F4EB);
 
-    /* hairline's palette on the cream: warm greys, and the pressed key in the cards' red */
+    /* hairline's palette on the cream: warm greys, and the pressed key in wine */
     --hairline-plate: var(--cream, #F9F4EB);
-    --hairline-hi: var(--suit-red, #EB1C24);
-    --hairline-edge: #5f5750;
-    --hairline-mid: #a99e93;
-    --hairline-lo: #e3dace;
-    --hairline-stroke: 1.2;
+    --hairline-hi: var(--wine, #BC1C23);
+    --hairline-edge: var(--line);
+    --hairline-mid: var(--line-mid);
+    --hairline-lo: var(--line-lo);
+    --hairline-stroke: var(--line-w);
 }
 
 #splash .kb {
@@ -49,24 +49,20 @@
     font-variant-numeric: tabular-nums;
 }
 #splash .track { flex: 1; height: 1px; background: var(--splash-line); position: relative; }
-#splash .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--suit-red, #EB1C24); }
+#splash .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--wine, #BC1C23); }
 
 /* the caret, inside the hero title while it is typed */
 .splash-caret {
     position: absolute;
     width: .06em;
     height: .7em;
-    background: var(--suit-red, #EB1C24);
+    background: var(--wine, #BC1C23);
     animation: splash-blink 1s steps(1) infinite;
     pointer-events: none;
 }
 @keyframes splash-blink { 50% { opacity: 0; } }
 
-/* the letter spans must stay plain text (cards.css styles every span) */
 .hero-title .ch {
-    font-size: inherit;
-    font-weight: inherit;
-    text-transform: inherit;
     white-space: pre;
 }
 .hero-title .splash-sr {

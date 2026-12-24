@@ -1,7 +1,7 @@
 /* the dealer, built by js/dealer.js: the shoe takes the fan's place and gets the bigger column */
 .contact-inner.has-dealer {
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
-    max-width: 1240px;
+    max-width: var(--page);
     gap: 3rem;
 }
 
@@ -26,17 +26,17 @@
     -webkit-user-select: none;
 
     --dl-plate: var(--cream, #F9F4EB);
-    --dl-edge: #5f5750;
-    --dl-mid: #a99e93;
-    --dl-lo: #d9cfc2;
+    --dl-edge: var(--line);
+    --dl-mid: var(--line-mid);
+    --dl-lo: var(--line-lo);
     --dl-label: #857a70;   /* what each spot is for: dark enough to read at a glance */
-    --dl-hi: var(--suit-red, #EB1C24);
+    --dl-hi: var(--wine, #BC1C23);
 }
 .dealer-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .dealer-fig path {
     fill: var(--dl-plate);
     stroke: var(--dl-edge);
-    stroke-width: 1.3;
+    stroke-width: var(--line-w);
     vector-effect: non-scaling-stroke;
     stroke-linejoin: round;
     stroke-linecap: round;
