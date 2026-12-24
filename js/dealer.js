@@ -46,7 +46,7 @@
 
     const tokens = getComputedStyle(document.documentElement);
     const tok = (name, fallback) => tokens.getPropertyValue(name).trim() || fallback;
-    const RED = tok("--wine", "#662020");
+    const RED = tok("--wine", "#8C1C21");
     const SLOT = "#2a2522";
     const INK = tok("--dark", "#161412");
     const CARD = "#fff";   // every card, face and back, is plain white

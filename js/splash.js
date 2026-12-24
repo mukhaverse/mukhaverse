@@ -28,7 +28,7 @@
     const VB = { x: 180, y: 100, w: 820, h: 740 };
 
     // the page's palette (base.css): --dark, --mid, --wine, and a hairline
-    const INK = "#161412", MID = "#3a3532", RED = "#662020", LINE = "rgba(22,20,18,.18)";
+    const INK = "#161412", MID = "#3a3532", RED = "#8C1C21", LINE = "rgba(22,20,18,.18)";
     const NS = "http://www.w3.org/2000/svg";
     const el = (tag, attrs, parent) => {
         const e = document.createElementNS(NS, tag);
