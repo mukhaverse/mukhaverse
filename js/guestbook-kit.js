@@ -1,7 +1,9 @@
 // Small things every part of the guestbook uses.
 import { figure, silhouette, paleParts, faceBox, inSuit, isRed } from "./guestbook-cast.js";
 
-export const PAPER = "#F9F4EB", RED = "#B4141C", INK = "#161412";   // RED is --suit-red in css/guestbook.css
+// the page's own colours, from css/base.css
+const css = getComputedStyle(document.documentElement);
+export const [PAPER, RED, INK] = ["--cream", "--wine", "--dark"].map((name) => css.getPropertyValue(name).trim());
 export const NOTE_MAX = 140, NAME_MAX = 24;                         // counted in whole characters, emoji too
 
 const SUITS = ["Hearts", "Spades", "Clubs", "Diamonds"];

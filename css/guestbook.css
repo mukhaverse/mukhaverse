@@ -6,7 +6,6 @@
 @property --gb-s { syntax: "<number>"; inherits: true; initial-value: 1; }
 
 .gb {
-    --suit-red: #B4141C;       /* deeper than the site's, in here only. RED in js/guestbook-kit.js */
     --gb-line: #d9cfc2;
     --tone: var(--dark);       /* the colour of the character on the stamp */
     margin-top: -6rem;         /* .contact-section's bottom margin, which only counts once something follows it */
@@ -203,7 +202,7 @@
     resize: none;
     overflow: hidden;
     overflow-wrap: anywhere;
-    caret-color: var(--suit-red);
+    caret-color: var(--wine);
 }
 .gb-name {
     display: block;
@@ -218,7 +217,7 @@
     border: 0;
     border-bottom: 1px solid var(--gb-line);
     border-radius: 0;
-    caret-color: var(--suit-red);
+    caret-color: var(--wine);
     transition: border-color .2s;
 }
 .gb-name:focus { border-color: var(--tone); }
