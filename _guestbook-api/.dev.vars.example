@@ -1,0 +1,7 @@
+# Local settings for `npm run dev`. Copy this file to .dev.vars (git ignores it).
+# DEV lets pages on localhost talk to the guestbook. Never set it on Cloudflare.
+DEV=true
+SESSION_SECRET=any-long-random-words-for-your-own-computer
+# GitHub can only send you back to the live address, so locally you sign in with this.
+SIGN_IN=password
+ADMIN_PASSWORD=only-for-my-own-computer
