@@ -101,3 +101,9 @@ a {
     color: var(--dark);
     line-height: 1;
 }
+
+.page-wrapper {
+    position: relative;
+    z-index: 1;
+    background-color: var(--cream);
+}

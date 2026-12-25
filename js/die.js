@@ -23,7 +23,7 @@
     const EASE_IN = "cubic-bezier(.55, 0, 1, .45)";
     const SPRING = "cubic-bezier(.3, 1.35, .5, 1)";
 
-    const sections = ["#hero", "#about", "#skills", "#projects", "#contact"]
+    const sections = ["#hero", "#about", "#skills", "#projects", "#contact", "#site-footer"]
         .map(s => document.querySelector(s));
     const phone = matchMedia("(max-width: 760px)");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -77,7 +77,7 @@
             const r = s.getBoundingClientRect();
             return r.top <= mid && r.bottom > mid;
         });
-        // the footer shows from under the page once it runs out
+        // the very end is always the footer, however tall the screen
         if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) n = 5;
         if (n < 0) return;
 

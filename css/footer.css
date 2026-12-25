@@ -1,136 +1,79 @@
-
-.page-wrapper {
-    position: relative;
-    z-index: 1;
-    background-color: var(--cream);
-}
-
 .site-footer {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 0;
-    background-color: var(--dark);
-    color: var(--cream);
-    overflow: hidden;
-    padding: 2rem 2.5rem 2rem;
-    box-shadow: inset 0 26px 34px -26px rgba(0, 0, 0, 0.6);
+    /* the corner labels' own margins (css/st.css), so everything shares one edge */
+    --corner: clamp(12px, 3.5vmin, 40px);
+    --label: clamp(11px, 1.1vw, 16px);
+    --margin: calc(var(--corner) + 1.2 * var(--label));
+    --baseline: max(var(--corner), env(safe-area-inset-bottom));
+    --stage: min(98svh, 66vw);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    height: max(440px, 100svh);
+    background: var(--cream);
+    color: var(--dark);
 }
 
-.footer-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    /* gap: 2rem; */
-    margin-bottom: 2rem;
-}
-
-
-.footer-left{
-    width: 50%;
-    flex-direction: row;
-}
-
-
-
-.footer-brand-card {
-    width: 17%;
-    aspect-ratio: 5 / 7;
-    object-fit: cover;
-    border-radius: 0.6rem;
-    transform: rotate(-15deg);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-    flex-shrink: 0;
-    align-self: flex-start;
-    margin-top: -2rem;
-}
-
-.pers-logo{
-    width: 40%;
-    max-height: 300px;
-    opacity: .8;
-    margin-bottom: 3%;
-    /* margin-top: -5%; */
-}
-
-.footer-top-link {
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-    color: var(--cream);
-    opacity: 0.75;
-    padding: 0.3rem 0.9rem;
-    border-radius: 2rem;
-    background-color: rgba(249, 244, 235, 0.08);
-    transition: opacity 0.2s ease, background-color 0.2s ease;
-    flex-shrink: 0;
-
-
-    margin-top: 1%;
-    align-self: flex-start;
-}
-
-.footer-top-link:hover {
-    opacity: 1;
-    background-color: rgba(249, 244, 235, 0.16);
+/* The suits land on a floor 490 down their 600 square. It sits exactly on the
+   bottom edge of the screen, so that edge is what they stand on, press into
+   and fall past. */
+.footer-suits {
+    position: absolute;
+    pointer-events: none;
+    bottom: calc(var(--stage) * -.1833);
+    left: 68%;
+    transform: translateX(-50%);
+    width: var(--stage);
+    height: var(--stage);
 }
 
 .footer-quote {
-    flex: none;
-    /* max-width: 390px; */
-    font-size: 1rem;
-    font-weight: 300;
-    font-style: italic;
-    line-height: 2.6;
-    color: rgba(249, 244, 235, 0.705);
-    /* margin-right: 13%; */
-/* margin-left: 3%; */
-    margin-bottom: 4%;
-
-     align-self: flex-end;
+    position: absolute;
+    left: var(--margin);
+    /* a little above the die's line */
+    bottom: calc(var(--baseline) + 2rem);
+    font: italic 300 1rem/2.6 var(--font-body);
+    opacity: .705;
 }
 
-.footer-divider {
+.footer-up {
+    position: absolute;
+    top: calc(var(--corner) + 2.1 * var(--label));
+    right: var(--margin);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    font-size: 1rem;
-    font-weight: 500;
-    word-spacing: 6px;
-    opacity: 0.35;
-    margin-bottom: 1.75rem;
+    gap: .7em;
+    min-height: 44px;
+    font: 450 .9375rem/1.3 var(--font-body);
 }
 
-.footer-divider-code {
-    font-size: 0.7rem;
+.footer-up i { position: relative; flex: none; width: 14px; height: 12px; }
+.footer-up b {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 16%;
+    background: currentColor;
+    transition: transform .45s cubic-bezier(.3, 1.35, .5, 1);
 }
+.footer-up b:nth-child(1) { left: 4.5px; top: 0; }
+.footer-up b:nth-child(2) { left: 0; bottom: 0; transition-delay: .05s; }
+.footer-up b:nth-child(3) { right: 0; bottom: 0; transition-delay: .1s; }
+.footer-up:hover b, .footer-up:focus-visible b { transform: translateY(-4px); }
+.footer-up:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
-.footer-nav {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-    font-size: .9rem;
-    flex-shrink: 0;
-     margin-right: 5%;
-     opacity: 0;
+/* phones and tall screens: the words go above, the suits take the floor */
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+    .site-footer { --stage: min(118vw, 74svh); height: 100svh; }
+    .footer-suits { left: 50%; }
+    .footer-quote {
+        bottom: auto;
+        top: calc(var(--corner) + 2.1 * var(--label) + 64px);
+        font-size: min(4vw, 1rem);
+    }
 }
-
-.footer-nav a {
-    opacity: 0.7;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-    transition: opacity 0.2s ease;
+@media (max-width: 960px) and (max-height: 700px) and (orientation: landscape) {
+    .site-footer { --stage: min(98svh, 58vw); height: max(340px, 100svh); }
+    .footer-suits { left: 68%; }
+    .footer-quote { top: auto; bottom: calc(var(--baseline) + .6rem); font-size: min(2.1vw, .875rem); }
 }
-
-.footer-nav a:hover {
-    opacity: 1;
-}
-
-.footer-credit {
-    text-align: center;
-    font-size: 0.78rem;
-    opacity: 0.55;
-    font-weight: 300;
-}
+@media (prefers-reduced-motion: reduce) { .footer-up b { transition: none; } }

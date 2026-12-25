@@ -47,17 +47,8 @@
         width: 175px;
     }
 
-    .site-footer {
-        padding: 1.75rem 2rem;
-    }
 
-    .pers-logo {
-        width: 28%;
-    }
 
-    .footer-quote {
-        margin-right: 6%;
-    }
 }
 
 
@@ -209,45 +200,11 @@
         padding: 0;
     }
 
-    .site-footer {
-        padding: 1.75rem 1.75rem;
-    }
 
-    .footer-top {
-        /* margin-top: 1rem; */
-        flex-direction: column;
-        align-items: center;
-        gap: 4rem;
-        margin-bottom: 1.75rem;
-    }
 
-    .pers-logo {
-        order: 1;
-        width: 88%;
 
-        margin: 0;
-    }
 
-    .footer-quote {
-        order: 2;
-        align-self: center;
-        max-width: 100%;
-        margin: 0;
-        line-height: 1.6;
-        text-align: center;
-        margin-top: 3rem;
-    }
 
-    .footer-nav {
-        display: none;
-    }
-
-    .footer-top-link {
-        order: 3;
-        align-self: center;
-        margin-top: 0;
-         margin-top: 3rem;
-    }
 }
 
 
@@ -388,33 +345,11 @@
     .fan-intro-tagline {
         font-size: 1rem;
     }
-    .site-footer {
-        padding: 1.5rem 1.25rem;
-    }
 
-    .footer-top {
-        row-gap: 3rem;
-        column-gap: 0.75rem;
-    }
 
-    .pers-logo {
-        width: 88%;
-    }
 
-    .footer-quote {
-        font-size: 0.95rem;
-        line-height: 1.5;
-    }
 
-    .footer-divider {
-        justify-content: space-around;
-        font-size: 0.7rem;
-        word-spacing: 3px;
-    }
 
-    .footer-divider-dots {
-        display: none;
-    }
 
 }
 

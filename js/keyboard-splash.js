@@ -175,7 +175,7 @@
         chars = letters(title.textContent.trim());
         chars.forEach(c => { c.style.visibility = "hidden"; });
         title.style.position = "relative";
-        // the page is its own stacking context (footer.css), so the splash moves in beside the hero;
+        // the page is its own stacking context (base.css), so the splash moves in beside the hero;
         // there the name can ride above it the whole time
         title.closest(".page-wrapper")?.prepend(splash);
         cont.style.zIndex = 1001;
