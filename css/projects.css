@@ -12,6 +12,7 @@
     /* the Riffle's lines, drawn on the section's own ground */
     --hairline-plate: var(--cream);
     --hairline-hi: var(--wine);
+    --fx-mark: color-mix(in srgb, var(--wine) 76%, black);   /* the folder in focus */
     --hairline-edge: #4a433e;
     --hairline-mid: #a79e94;
     --hairline-lo: #dbd3c8;
@@ -60,8 +61,8 @@
     pointer-events: none;
 }
 
-/* the pulled card is marked like a highlighted line: a light wash of the
-   red under the lines, and the lines themselves in red. Hairline puts .hi on
+/* the pulled card is marked like a highlighted line: a sheer wash of a
+   deeper shade of the red, and the lines in that shade. Hairline puts .hi on
    the pulled card's face (.sil); the header, rules and punches come after it,
    the card's back edge right before it */
 .fx-riffle svg path {
@@ -70,25 +71,25 @@
 
 .fx-riffle svg .sil.hi,
 .fx-riffle svg .lo:has(+ .sil.hi) {
-    fill: color-mix(in srgb, var(--wine) 30%, var(--cream));
-    stroke: var(--wine);
+    fill: color-mix(in srgb, var(--fx-mark) 38%, var(--cream));
+    stroke: var(--fx-mark);
 }
 
 .fx-riffle svg .sil.hi ~ path {
-    stroke: var(--wine);
+    stroke: var(--fx-mark);
 }
 
 .fx-riffle svg .sil.hi ~ path.lo {
-    stroke: color-mix(in srgb, var(--wine) 60%, var(--cream));
+    stroke: color-mix(in srgb, var(--fx-mark) 70%, var(--cream));
 }
 
 .fx-riffle svg .sil.hi ~ .dot {
-    fill: color-mix(in srgb, var(--wine) 55%, var(--cream));
+    fill: color-mix(in srgb, var(--fx-mark) 65%, var(--cream));
 }
 
 /* the punch that says which card it is */
 .fx-riffle svg .sil.hi ~ .dot:not(.off) {
-    fill: var(--wine);
+    fill: var(--fx-mark);
 }
 
 .fx-now {
