@@ -90,19 +90,41 @@ const tucked = [
     33.03,152.63, .81,185.41, 0,223.03
 ];
 
+// How a shape lands on the canvas: solid, or as a thin line. The line is the
+// shape grown a little with the shape itself taken out again, so overlapping
+// pieces get one line round the lot. `line` is in canvas pixels, 0 for solid.
+let line = 0;
+function paint(g) {
+    if (!line) return g.fill();
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.closePath();
+    g.lineJoin = "round";
+    g.lineWidth = 2 * line;
+    g.strokeStyle = g.fillStyle;
+    g.stroke();
+    g.globalCompositeOperation = "destination-out";
+    g.fill();
+    g.restore();
+}
+
 const points = new Float64Array(spade.length);
 function mirror(g, a, b, t) {
+    g.beginPath();
+    half(g, a, b, t);
+    paint(g);
+}
+function half(g, a, b, t) {
     const n = a.length;
     for (let i = 0; i < n; i++) points[i] = mix(a[i], b[i], t);
     if (b === tucked) points[3] = Math.min(points[3], points[1]);
-    g.beginPath();
     g.moveTo(0, points[1]);
     for (let i = 2; i < n; i += 6)
         g.bezierCurveTo(points[i], points[i+1], points[i+2], points[i+3], points[i+4], points[i+5]);
     if (points[n-2]) g.lineTo(-points[n-2], points[n-1]);
     for (let i = n - 4; i >= 4; i -= 6)
         g.bezierCurveTo(-points[i], points[i+1], -points[i-2], points[i-1], -points[i-4], points[i-3]);
-    g.fill();
+    g.closePath();
 }
 
 function circle(g, x, y, r) {
@@ -131,7 +153,7 @@ function circles(g, f) {
         circle(g, mix(109.7,66.5,t), h, radius);
         circle(g, mix(-1.33,4.88,t), -2*h, radius);
     }
-    g.fill();
+    paint(g);
 }
 
 function club(g, f, wine) {
@@ -165,7 +187,7 @@ function club(g, f, wine) {
     g.bezierCurveTo(3*k,121+7*s, 37*k,196+7*s, 82*k,base);
     g.lineTo(-82*k,base);
     g.bezierCurveTo(-37*k,196+7*s, -3*k,121+7*s, 0,46);
-    g.fill();
+    paint(g);
 
     if (f >= 68) {
         // The rising red is revealed by the club AND the space behind its
@@ -211,7 +233,7 @@ function diamond(g, f) {
     }
     g.lineTo(-side,level);
     g.bezierCurveTo(-c,d,-a,b,0,0);
-    g.fill();
+    paint(g);
 }
 
 const triangle = [0,284.83, 23.94,324.09, 123.87,471.34, 137.91,490];
@@ -247,7 +269,7 @@ function ball(g, f, ink, wine) {
     g.fillStyle = ink;
     g.beginPath();
     circle(g,cx,y,r);
-    g.fill();
+    paint(g);
 }
 
 // Carry the velocity into each cut. The last exposure before it is
@@ -255,7 +277,8 @@ function ball(g, f, ink, wine) {
 const squash = track(10,.5743,.218, 11,1,.54, 12,1.35,.23);
 const tuck = track(25,0,0, 26,.047,.1, 27,.26,.39, 28,1,.68, 29,1.4,.23);
 
-export function draw(g, ms, ink, wine) {
+export function draw(g, ms, ink, wine, width = 0) {
+    line = width;
     const f = ms % period / 40;
     g.save();
     g.clearRect(0,0,600,600);
@@ -263,8 +286,10 @@ export function draw(g, ms, ink, wine) {
     if (f < 12) {
         const t = f < 10 ? ease(f/11,0,.00825,.9228,-.08208) : squash(f);
         g.translate(300.66,0);
-        mirror(g,spade,pressed,t);
-        mirror(g,foot,bowed,t);
+        g.beginPath();
+        half(g,spade,pressed,t);
+        half(g,foot,bowed,t);
+        paint(g);
     } else if (f < 29) {
         g.translate(300.54,0);
         if (f < 25) mirror(g,flat,heart,open((f-12)/13));
@@ -276,15 +301,17 @@ export function draw(g, ms, ink, wine) {
     else {
         g.fillStyle = ink;
         g.translate(mix(300.38,300.66,Math.max(0,f-123)),0);
-        if (f < 123) mirror(g,landing,settled,1.057 * ease((f-115)/8,.17555,1.01857,.65411,.85208));
+        g.beginPath();
+        if (f < 123) half(g,landing,settled,1.057 * ease((f-115)/8,.17555,1.01857,.65411,.85208));
         else {
             // Bring the slight overshoot back to the first pose at the seam.
             const t = f - 123;
             for (let i = 0; i < settled.length; i++)
                 points[i] = mix(landing[i], settled[i], 1.057);
-            mirror(g,points,spade,t*t*(3-2*t));
+            half(g,points,spade,t*t*(3-2*t));
         }
-        mirror(g,foot,foot,0);
+        half(g,foot,foot,0);
+        paint(g);
     }
     g.restore();
 }

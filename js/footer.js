@@ -1,4 +1,4 @@
-// The footer: the four suits play in a loop, standing on the bottom edge of the
+// The footer: the four suits play in a loop, in thin lines, standing on the bottom edge of the
 // screen (js/suits.js draws them), and Back to top glides up.
 import { draw, period } from "./suits.js";
 
@@ -6,14 +6,17 @@ const footer = document.getElementById("site-footer");
 const canvas = footer.querySelector("canvas");
 const g = canvas.getContext("2d");
 const style = getComputedStyle(footer);
-const ink = style.color, red = style.getPropertyValue("--wine").trim();
+// the contact table's thin line and its grey (css/dealer.css). LINE = 0 and
+// `ink = style.color` make the suits solid again
+const LINE = 1.35;
+const ink = "#5f5750", red = style.getPropertyValue("--wine").trim();
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 let elapsed = 0, last = null, id = 0, visible = false;
 
 function tick(now) {
     if (last !== null) elapsed = (elapsed + now - last) % period;
     last = now;
-    draw(g, elapsed, ink, red);
+    draw(g, elapsed, ink, red, LINE * devicePixelRatio);
     id = requestAnimationFrame(tick);
 }
 function sync() {
@@ -21,7 +24,7 @@ function sync() {
     last = null;
     if (reduce.matches) {
         elapsed = 0;
-        draw(g, 0, ink, red);
+        draw(g, 0, ink, red, LINE * devicePixelRatio);
     } else if (visible && !document.hidden) {
         id = requestAnimationFrame(tick);
     }
@@ -36,7 +39,7 @@ const size = new ResizeObserver(([entry]) => {
     if (!pixels) return;
     canvas.width = canvas.height = pixels;
     g.setTransform(pixels / 600, 0, 0, pixels / 600, 0, 0);
-    draw(g, elapsed, ink, red);
+    draw(g, elapsed, ink, red, LINE * devicePixelRatio);
 });
 size.observe(canvas);
 view.observe(canvas);
